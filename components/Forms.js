@@ -1,0 +1,104 @@
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import { CATEGORIES, AUDIENCES, GOALS, BUDGETS, STYLES } from '../lib/options.js';
+import { site } from '../lib/site.js';
+
+const Field = ({ id, label, error, optional, wide, children }) => (
+  <div className={'field' + (wide ? ' wide' : '')}>
+    <label htmlFor={id}>{label}{optional && <span> (optional)</span>}</label>
+    {children}
+    {error && <p className="err" id={id + '-err'}>{error}</p>}
+  </div>
+);
+
+export default function Forms() {
+  const [kind, setKind] = useState('brand');
+  const [errors, setErrors] = useState({});
+  const [state, setState] = useState('idle'); // idle, sending, done
+  const [problem, setProblem] = useState('');
+  const done = useRef(null);
+
+  useEffect(() => {
+    const read = () => { const h = location.hash; if (h === '#creator' || h === '#brand') { setKind(h.slice(1)); setErrors({}); setProblem(''); setState(s => s === 'done' ? 'idle' : s); document.getElementById('join')?.scrollIntoView(); } };
+    // A second click on the same link doesn't change the address, so handle that too.
+    const again = e => { const a = e.target.closest?.('a[href$="#brand"],a[href$="#creator"]'); if (a && a.hash === location.hash && a.pathname === location.pathname) { e.preventDefault(); read(); } };
+    read(); addEventListener('hashchange', read); document.addEventListener('click', again);
+    return () => { removeEventListener('hashchange', read); document.removeEventListener('click', again); };
+  }, []);
+  useEffect(() => { if (state === 'done') { done.current?.focus({ preventScroll: true }); done.current?.scrollIntoView({ block: 'center', behavior: 'instant' }); } }, [state]);
+
+  const swap = k => { setKind(k); setErrors({}); setProblem(''); setState('idle'); };
+
+  async function send(e) {
+    e.preventDefault();
+    if (state === 'sending') return;
+    const form = e.currentTarget, f = new FormData(form);
+    const body = { ...Object.fromEntries(f), kind, consent: f.has('consent') };
+    if (kind === 'creator') Object.assign(body, { categories: f.getAll('categories'), styles: f.getAll('styles'), is_adult: f.has('is_adult') });
+    setState('sending'); setProblem('');
+    try {
+      const r = await fetch('/api/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok) { setErrors({}); setState('done'); return; }
+      setErrors(d.errors ?? {}); setProblem(d.error ?? 'Something went wrong. Please try again.');
+      const first = Object.keys(d.errors ?? {})[0];
+      if (first) form.querySelector(`[name="${first}"]`)?.focus();
+    } catch { setProblem('We couldn’t connect. Check your internet and try again.'); }
+    setState('idle');
+  }
+
+  const p = id => ({ id, name: id, 'aria-invalid': errors[id] ? true : undefined, 'aria-describedby': errors[id] ? id + '-err' : undefined });
+  const input = (id, label, o = {}) => <Field id={id} label={label} error={errors[id]} optional={o.optional} wide={o.wide}><input {...p(id)} type={o.type ?? 'text'} maxLength={o.max ?? 100} autoComplete={o.auto} placeholder={o.hint} inputMode={o.mode} /></Field>;
+  const select = (id, label, list, blank) => <Field id={id} label={label} error={errors[id]}><select {...p(id)} defaultValue={blank ? '' : list[0]}>{blank && <option value="" disabled>Choose one</option>}{list.map(x => <option key={x}>{x}</option>)}</select></Field>;
+  const ticks = (id, label, list, optional) => (
+    <fieldset className="wide"><legend>{label}{optional && <span> (optional)</span>}</legend>
+      <div className="ticks">{list.map(x => <label key={x}><input type="checkbox" name={id} value={x} aria-describedby={errors[id] ? id + '-err' : undefined} />{x}</label>)}</div>
+      {errors[id] && <p className="err" id={id + '-err'}>{errors[id]}</p>}
+    </fieldset>
+  );
+  const agree = (id, children) => <div className="wide"><label className="agree"><input type="checkbox" {...p(id)} /><span>{children}</span></label>{errors[id] && <p className="err" id={id + '-err'}>{errors[id]}</p>}</div>;
+
+  return (
+    <>
+      <div className="switch" role="group" aria-label="I am a">
+        <button type="button" aria-pressed={kind === 'brand'} onClick={() => swap('brand')}>I’m a brand</button>
+        <button type="button" aria-pressed={kind === 'creator'} onClick={() => swap('creator')}>I’m a creator</button>
+      </div>
+      {state === 'done' ? (
+        <div className="done" ref={done} tabIndex={-1} role="status">
+          <h3>Got it. Thank you.</h3>
+          <p>{kind === 'brand' ? 'We’ll read your details and get in touch about creators who could fit.' : 'We’ll look at your work and get in touch when there’s a collab that suits you.'}</p>
+          <button type="button" onClick={() => setState('idle')}>Send another</button>
+        </div>
+      ) : (
+        <form key={kind} onSubmit={send} noValidate>
+          {input('name', 'Your name', { auto: 'name' })}
+          {input('email', 'Email', { type: 'email', auto: 'email', max: 200 })}
+          {kind === 'brand' ? <>
+            {input('business', 'Business name', { auto: 'organization', max: 150 })}
+            {input('phone', 'Phone', { type: 'tel', auto: 'tel', optional: true, max: 40 })}
+            {input('suburb', 'Where are you?', { hint: 'Suburb' })}
+            {select('category', 'What do you do?', CATEGORIES, true)}
+            {select('budget', 'Budget', BUDGETS, true)}
+            {select('audience', 'Who do you want to reach?', AUDIENCES)}
+            {select('goal', 'Main goal', GOALS, true)}
+          </> : <>
+            {input('handle', 'Instagram or TikTok', { hint: '@yourname', max: 200 })}
+            {input('suburb', 'Where are you based?', { hint: 'Suburb' })}
+            {input('work_link', 'A link to your best work', { optional: true, max: 500, type: 'url', mode: 'url' })}
+            {input('followers', 'Followers', { optional: true, mode: 'numeric', max: 12 })}
+            {ticks('categories', 'What do you cover?', CATEGORIES)}
+            {ticks('styles', 'Your style', STYLES, true)}
+            {input('rate', 'Your usual rate for a reel', { optional: true, hint: 'For example $350' })}
+          </>}
+          <Field id="message" label={kind === 'brand' ? 'What are you promoting?' : 'What would you love to make?'} optional wide><textarea {...p('message')} maxLength={2000} rows={4} /></Field>
+          <div className="trap" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+          {kind === 'creator' && agree('is_adult', 'I’m 18 or over.')}
+          {agree('consent', <>LumieCreators can contact me about collabs and keep my details as described in the <a href="/privacy">privacy policy</a>.</>)}
+          <div className="wide send"><button className="go" disabled={state === 'sending'}>{state === 'sending' ? 'Sending' : kind === 'brand' ? 'Find me creators' : 'Apply to join'}</button>
+            <p role="alert">{problem && <>{problem} <a href={'mailto:' + site.email}>{site.email}</a></>}</p></div>
+        </form>
+      )}
+    </>
+  );
+}

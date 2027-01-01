@@ -1,0 +1,27 @@
+import { site } from '../../lib/site.js';
+export const metadata = { title: 'Privacy policy' };
+
+// A plain-language starting point. Have a lawyer check it before the site goes live.
+export default function Privacy() {
+  const who = site.legalName ? `${site.legalName}${site.abn ? ` (ABN ${site.abn})` : ''}, trading as LumieCreators` : 'LumieCreators, by Lumiefy';
+  const mail = <a href={'mailto:' + site.email}>{site.email}</a>;
+  return (
+    <main className="inv"><article className="wrap prose">
+      <h1>Privacy policy</h1>
+      <p>This policy explains what {who}, collects through this website and what we do with it.</p>
+      <h2>What we collect</h2>
+      <p>We collect what you put in our forms. For brands, that’s your name, business, contact details, location, budget and goals. For creators, it’s your name, email, social accounts, location, follower count, rates and the kind of work you make. Our hosting provider also records basic technical details, such as IP addresses, to keep the site running and secure.</p>
+      <h2>Why we use it</h2>
+      <p>We use your details to reply to you, match brands with creators and arrange collabs. We don’t sell your information.</p>
+      <h2>Who sees it</h2>
+      <p>The Lumie team can see your details. When there’s a possible match, we may share a creator’s name, social accounts, style and rate with the brand, or a brand’s campaign details with the creator. We don’t pass on your email or phone number until you’ve agreed to the introduction.</p>
+      <h2>Where it’s kept</h2>
+      <p>Sign-ups are stored with Supabase, and this website runs on Vercel. These companies may handle information outside Australia, including in the United States.</p>
+      <h2>How long we keep it</h2>
+      <p>We keep your details while you’re working with us or waiting for a match. You can ask us to delete them at any time.</p>
+      <h2>Your choices</h2>
+      <p>To see, correct or delete your information, or to make a privacy complaint, email {mail}. If you’re not happy with our answer, you can contact the Office of the Australian Information Commissioner at <a href="https://www.oaic.gov.au">oaic.gov.au</a>.</p>
+      <p className="k">Last updated January 2027</p>
+    </article></main>
+  );
+}
