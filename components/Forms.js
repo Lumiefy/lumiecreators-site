@@ -17,6 +17,7 @@ export default function Forms({ campaigns = [], only, picked = [], onDrop, onSen
   const [errors, setErrors] = useState({});
   const [state, setState] = useState('idle'); // idle, sending, done
   const [problem, setProblem] = useState('');
+  const [profile, setProfile] = useState(false);
   const done = useRef(null);
 
   useEffect(() => {
@@ -36,13 +37,13 @@ export default function Forms({ campaigns = [], only, picked = [], onDrop, onSen
     if (state === 'sending') return;
     const form = e.currentTarget, f = new FormData(form);
     const body = { ...Object.fromEntries(f), kind, consent: f.has('consent') };
-    if (kind === 'creator') Object.assign(body, { categories: f.getAll('categories'), styles: f.getAll('styles'), is_adult: f.has('is_adult') });
+    if (kind === 'creator') Object.assign(body, { categories: f.getAll('categories'), styles: f.getAll('styles'), is_adult: f.has('is_adult'), public_profile: f.has('public_profile') });
     if (picked.length) body.creators = picked.map(c => c.id);
     setState('sending'); setProblem('');
     try {
       const r = await fetch('/api/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       const d = await r.json().catch(() => ({}));
-      if (r.ok) { setErrors({}); setState('done'); onSent?.(); return; }
+      if (r.ok) { setErrors({}); setProfile(!!body.public_profile); setState('done'); onSent?.(); return; }
       setErrors(d.errors ?? {}); setProblem(d.error ?? 'Something went wrong. Please try again.');
       const first = Object.keys(d.errors ?? {})[0];
       if (first) form.querySelector(`[name="${first}"]`)?.focus();
@@ -71,6 +72,7 @@ export default function Forms({ campaigns = [], only, picked = [], onDrop, onSen
         <div className="done" ref={done} tabIndex={-1} role="status">
           <h3>Got it. Thank you.</h3>
           <p>{kind === 'brand' ? 'We’ll read your details and get in touch about creators who could fit.' : 'We’ll look at your work and get in touch when there’s a collab that suits you.'}</p>
+          {kind === 'creator' && profile && <p>For your profile, please email one portrait photo of you to <a href={'mailto:' + site.email + '?subject=My%20creator%20photo'}>{site.email}</a> and include your username.</p>}
           <button type="button" onClick={() => setState('idle')}>Send another</button>
         </div>
       ) : (
@@ -99,6 +101,7 @@ export default function Forms({ campaigns = [], only, picked = [], onDrop, onSen
           <Field id="message" label={kind === 'brand' ? 'What are you promoting?' : campaign ? 'When could you visit, and what would you make?' : 'What would you love to make?'} optional wide><textarea {...p('message')} maxLength={2000} rows={4} /></Field>
           <div className="trap" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
           {kind === 'creator' && agree('is_adult', 'I’m 18 or over.')}
+          {kind === 'creator' && agree('public_profile', <>Show my profile on the public Creators page so brands can pick me. This can include my name, photo, suburb, Instagram or TikTok, follower count and work. (optional)</>)}
           {agree('consent', <>LumieCreators can contact me about collabs and keep my details as described in the <a href="/privacy">privacy policy</a>.</>)}
           <div className="wide send"><button className="go" disabled={state === 'sending'}>{state === 'sending' ? 'Sending' : kind === 'brand' ? 'Find me creators' : 'Apply to join'}</button>
             <p role="alert">{problem && <>{problem} <a href={'mailto:' + site.email}>{site.email}</a></>}</p></div>
