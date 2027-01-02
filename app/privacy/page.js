@@ -18,7 +18,7 @@ export default function Privacy() {
       <h2>Ask Lulu, our AI helper</h2>
       <p>When a brand chats with Ask Lulu, we send the chat and creators’ profile details, such as suburb, style, follower count and past brands, to Anthropic, which runs the AI. We don’t send creators’ names, photos, usernames or contact details. The AI only makes suggestions. The brand and our team decide. When a creator chats with Ask Lulu, we send the chat and the details of our open campaigns. Please don’t type private details into the chat. We count how many messages each person sends, using their email address, so we can limit daily use. We clear old counts as new messages come in. We don’t save the chat ourselves, but a brief or application you send us in the form is kept like any other sign-up.</p>
       <h2>Where it’s kept</h2>
-      <p>Sign-ups and logins are stored with Supabase, and this website runs on Vercel. These companies may handle information outside Australia, including in the United States. Our home page also shows videos from Instagram. When they load, Instagram’s owner, Meta, can receive details such as your IP address and may use cookies, as its own privacy policy explains.</p>
+      <p>Sign-ups and logins are stored with Supabase, and this website runs on Vercel. These companies may handle information outside Australia, including in the United States. Our home and gallery pages also show videos from Instagram. When they load, Instagram’s owner, Meta, can receive details such as your IP address and may use cookies, as its own privacy policy explains.</p>
       <h2>How long we keep it</h2>
       <p>We keep your details while you’re working with us or waiting for a match. You can ask us to delete them at any time.</p>
       <h2>Your choices</h2>

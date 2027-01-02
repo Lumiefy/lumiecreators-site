@@ -1,5 +1,6 @@
 'use client';
 import { Fragment, useEffect, useRef, useState } from 'react';
+import { finds } from '../lib/search.js';
 import Forms from './Forms.js';
 import Gate from './Gate.js';
 import LuluPreview from './LuluPreview.js';
@@ -50,9 +51,7 @@ export function Creator({ c, on, toggle, sheet }) {
   );
 }
 
-// Every word typed has to appear somewhere in the profile. Accents and capitals don't matter.
-const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-const matches = (c, search) => { const all = plain([c.name, c.suburb, c.short, c.handle, c.sample ? '' : c.about, ...c.covers, ...(c.styles ?? []), ...(c.brands ?? [])].filter(Boolean).join(' ')); return plain(search).split(/[\s,@]+/).every(w => all.includes(w)); };
+const matches = (c, search) => finds(search, [c.name, c.suburb, c.short, c.handle, c.sample ? '' : c.about, ...c.covers, ...(c.styles ?? []), ...(c.brands ?? [])]);
 
 const SIZES = [['Under 5,000', 0, 5000], ['5,000 to 20,000', 5000, 20000], ['20,000 or more', 20000, Infinity]];
 const Choose = ({ id, label, value, set, list }) => <div><label htmlFor={id}>{label}</label><select id={id} value={value} onChange={e => set(e.target.value)}><option value="">Any</option>{list.map(x => <option key={x}>{x}</option>)}</select></div>;

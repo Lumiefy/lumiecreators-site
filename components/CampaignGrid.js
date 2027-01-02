@@ -1,5 +1,6 @@
 'use client';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { finds } from '../lib/search.js';
 
 const List = ({ items }) => <ul>{items.map(m => <li key={m}>{m}</li>)}</ul>;
 
@@ -37,4 +38,14 @@ export function Campaign({ c, sheet }) {
     </li>
   );
 }
-export default function CampaignGrid({ campaigns }) { return <ul className="cards">{campaigns.map(c => <Campaign key={c.id} c={c} />)}</ul>; }
+export default function CampaignGrid({ campaigns }) {
+  const [search, setSearch] = useState('');
+  const shown = campaigns.filter(c => finds(search, [c.venue, c.area, c.short, c.about, ...c.get, c.when, c.words]));
+  return (
+    <>
+      <div className="find one" role="search"><div><label htmlFor="find">Search campaigns</label><input id="find" type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Try coffee, ramen or a suburb" autoComplete="off" maxLength={80} /></div></div>
+      <div className="count"><p role="status">{shown.length} campaign{shown.length === 1 ? '' : 's'}</p>{search.trim() && <button type="button" onClick={() => setSearch('')}>Clear</button>}</div>
+      {shown.length > 0 ? <ul className="cards">{shown.map(c => <Campaign key={c.id} c={c} />)}</ul> : <div className="none"><p className="lead">No campaigns match that right now. Try another word, or join below and we’ll match you.</p></div>}
+    </>
+  );
+}

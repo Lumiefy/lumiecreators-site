@@ -45,6 +45,7 @@ export default function Home() {
         {reels.length > 0 && <Reels reels={reels} />}
         <div className="ig"><iframe src={site.instagram + 'embed/'} title="Latest creator videos from @lumiecreators on Instagram" loading="lazy" scrolling="no" allow="encrypted-media; picture-in-picture" allowFullScreen /></div>
         <p className="lead">The latest from our creators. Tap a video to watch it on Instagram.</p>
+        <a className="btn go to-gallery" href="/gallery">Explore the gallery</a>
       </div></section>
 
       <div className="tick inv" aria-hidden="true"><div>{[0, 1, 2, 3].flatMap(n => TICK.map(t => <span key={n + t}>{t}</span>))}</div></div>
