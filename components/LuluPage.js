@@ -40,7 +40,7 @@ export default function LuluPage({ start, creators, total, gate, campaigns, lock
           {campaigns.map(c => <Campaign key={c.id} c={c} sheet />)}
         </>}
       </div></section>
-      <section className="sec" id="join"><div className="wrap join"><div><h2>{brand ? 'Your campaign' : 'Apply'}</h2><p className="lead">A real person on the Lumie team reads every one.</p></div><div>{brand
+      <section className="sec" id="join"><div className="wrap join"><div><h2>{brand ? 'Your campaign' : 'Join us'}</h2><p className="lead">A real person on the Lumie team reads every one.</p></div><div>{brand
         ? <Forms key={'brand' + brief} only="brand" message={brief} picked={creators.filter(c => picks.includes(c.id))} onDrop={toggle} onSent={() => setPicks([])} />
         : <Forms key="creator" only="creator" locked={locked} campaigns={campaigns.map(c => ({ id: c.id, venue: c.venue }))} />}</div></div></section>
     </>

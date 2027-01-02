@@ -91,7 +91,7 @@ export default function CreatorPicker({ creators, total, gate, ai }) {
         {shown.length > 0 && <ul className="cards">{shown.map(c => <Creator key={c.id} c={c} on={picks.includes(c.id)} toggle={toggle} />)}</ul>}
         {creators.length > 0 && !shown.length && <div className="none"><p className="lead">No creators match that yet. Try fewer filters, or tell us who you need below.</p></div>}
         {gate && <Gate step={gate} total={total} sample={sample} />}
-        <p className="lead join-us">Are you a creator? <a href="/#creator">Apply to join</a></p>
+        <p className="lead join-us">Are you a creator? <a href="/campaigns">See open campaigns</a></p>
         {picked.length > 0 && <div className="bar" role="status"><span>{picked.length} picked</span><a className="btn go" href="#join">Next</a></div>}
       </div></section>
       <section className="sec" id="join"><div className="wrap join"><div><h2>Your campaign</h2><p className="lead">A real person on the Lumie team reads every one.</p></div><div><Forms only="brand" picked={picked} onDrop={toggle} onSent={() => setPicks([])} /></div></div></section>

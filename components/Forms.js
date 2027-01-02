@@ -69,8 +69,11 @@ export default function Forms({ campaigns = [], only, message, locked, picked = 
   );
   const agree = (id, children) => <div className="wide"><label className="agree"><input type="checkbox" {...p(id)} /><span>{children}</span></label>{errors[id] && <p className="err" id={id + '-err'}>{errors[id]}</p>}</div>;
 
-  if (locked && !me?.roles.includes('creator')) return me === undefined ? <p className="lead">One moment.</p> : (
-    <div className="done"><h3>Log in to apply</h3><p>It’s free, and there’s no password. We’ll email you a code.</p><a className="btn go" href={'/login?as=creator' + (campaign ? '&campaign=' + campaign : '')}>Log in as a creator</a></div>
+  // Joining is open to everyone. Applying for a campaign needs a login.
+  const out = locked && !me?.roles.includes('creator');
+  if (out && me === undefined) return <p className="lead">One moment.</p>;
+  if (out && campaign) return (
+    <div className="done"><h3>Log in to apply for {campaigns.find(c => c.id === campaign)?.venue}</h3><p>It’s free, and there’s no password. We’ll email you a code.</p><div className="row"><a className="btn go" href={'/login?as=creator&campaign=' + campaign}>Log in as a creator</a><button type="button" onClick={() => { setCampaign(''); history.replaceState(history.state, '', location.pathname + location.search); }}>Just join for now</button></div></div>
   );
 
   return (
@@ -88,10 +91,11 @@ export default function Forms({ campaigns = [], only, message, locked, picked = 
         </div>
       ) : (
         <form key={kind} onSubmit={send} noValidate>
-          {kind === 'creator' && campaigns.length > 0 && <Field id="campaign" label="Which campaign?" wide><select {...p('campaign')} value={campaign} onChange={e => setCampaign(e.target.value)}><option value="">Any that suit me</option>{campaigns.map(c => <option key={c.id} value={c.id}>{c.venue}</option>)}</select></Field>}
+          {out && campaigns.length > 0 && <p className="wide">Want a campaign that’s open now? <a href="/login?as=creator">Log in</a> to apply for it. Or join here and we’ll match you.</p>}
+          {!out && kind === 'creator' && campaigns.length > 0 && <Field id="campaign" label="Which campaign?" wide><select {...p('campaign')} value={campaign} onChange={e => setCampaign(e.target.value)}><option value="">Any that suit me</option>{campaigns.map(c => <option key={c.id} value={c.id}>{c.venue}</option>)}</select></Field>}
           {kind === 'brand' && picked.length > 0 && <div className="wide" role="group" aria-label="Creators you picked"><p className="k">Creators you picked</p><div className="ticks">{picked.map(c => <button type="button" key={c.id} aria-label={`Remove ${c.name}`} onClick={() => onDrop(c.id)}>{c.name} ×</button>)}</div></div>}
           {input('name', 'Your name', { auto: 'name' })}
-          {locked ? <div className="field"><label htmlFor="email">Email</label><input id="email" name="email" value={me.email} readOnly /></div> : input('email', 'Email', { type: 'email', auto: 'email', max: 200 })}
+          {locked && !out ? <div className="field"><label htmlFor="email">Email</label><input id="email" name="email" value={me.email} readOnly /></div> : input('email', 'Email', { type: 'email', auto: 'email', max: 200 })}
           {kind === 'brand' ? <>
             {input('business', 'Business name', { auto: 'organization', max: 150 })}
             {input('phone', 'Phone', { type: 'tel', auto: 'tel', optional: true, max: 40 })}
