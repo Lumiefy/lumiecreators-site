@@ -33,7 +33,7 @@ export default function Home() {
           <linearGradient id="sv"><stop offset="0" stopColor="#999" /><stop offset=".3" stopColor="#0c0c0c" /><stop offset=".55" stopColor="#c9c9c2" /><stop offset=".8" stopColor="#1c1c1c" /><stop offset="1" stopColor="#8a8a84" /></linearGradient></defs>
           <g filter="url(#bl)" fill="none" stroke="url(#sv)">{WAVES.map(([y, d, w, o]) => <path key={y} d={`M-60 ${y} C 180 ${y - 70 + d}, 330 ${y + 60}, 560 ${y - 10} S 980 ${y + 70 - d}, 1280 ${y - 40}`} strokeWidth={w} opacity={o} />)}</g>
         </svg>
-        <div className="wrap"><p className="k">Melbourne creators, matched by Lumiefy</p><h1>Where creators<br />meet experiences</h1>
+        <div className="wrap"><p className="k">Melbourne creators, matched by Lumiefy</p><h1>Need a creator?<br />Need a collab?<br />Ask Lumie.</h1>
           <p className="lead">We connect food and lifestyle creators with the restaurants, cafes, shops and events worth talking about.</p>
           <div className="row"><a className="btn go" href="#brand">I’m a brand</a><a className="btn" href="#creator">I’m a creator</a></div></div>
       </section>
