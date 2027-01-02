@@ -11,16 +11,16 @@ const Field = ({ id, label, error, optional, wide, children }) => (
   </div>
 );
 
-export default function Forms({ campaigns = [] }) {
+export default function Forms({ campaigns = [], only }) {
   const [campaign, setCampaign] = useState('');
-  const [kind, setKind] = useState('brand');
+  const [kind, setKind] = useState(only ?? 'brand');
   const [errors, setErrors] = useState({});
   const [state, setState] = useState('idle'); // idle, sending, done
   const [problem, setProblem] = useState('');
   const done = useRef(null);
 
   useEffect(() => {
-    const read = () => { const h = location.hash, pick = h.startsWith('#apply-') ? campaigns.find(c => '#apply-' + c.id === h) : null; if (pick || h === '#creator' || h === '#brand') { setKind(pick ? 'creator' : h.slice(1)); if (pick) setCampaign(pick.id); setErrors({}); setProblem(''); setState(s => s === 'done' ? 'idle' : s); document.getElementById('join')?.scrollIntoView(); } };
+    const read = () => { const h = location.hash, pick = h.startsWith('#apply-') ? campaigns.find(c => '#apply-' + c.id === h) : null; if (pick || (!only && (h === '#creator' || h === '#brand'))) { setKind(pick ? 'creator' : h.slice(1)); if (pick) setCampaign(pick.id); setErrors({}); setProblem(''); setState(s => s === 'done' ? 'idle' : s); document.getElementById('join')?.scrollIntoView(); } };
     // A second click on the same link doesn't change the address, so handle that too.
     const again = e => { const a = e.target.closest?.('a[href$="#brand"],a[href$="#creator"],a[href^="#apply-"]'); if (a && a.hash === location.hash && a.pathname === location.pathname) { e.preventDefault(); read(); } };
     read(); addEventListener('hashchange', read); document.addEventListener('click', again);
@@ -62,10 +62,10 @@ export default function Forms({ campaigns = [] }) {
 
   return (
     <>
-      <div className="switch" role="group" aria-label="I am a">
+      {!only && <div className="switch" role="group" aria-label="I am a">
         <button type="button" aria-pressed={kind === 'brand'} onClick={() => swap('brand')}>I’m a brand</button>
         <button type="button" aria-pressed={kind === 'creator'} onClick={() => swap('creator')}>I’m a creator</button>
-      </div>
+      </div>}
       {state === 'done' ? (
         <div className="done" ref={done} tabIndex={-1} role="status">
           <h3>Got it. Thank you.</h3>

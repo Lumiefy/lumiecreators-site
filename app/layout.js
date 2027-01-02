@@ -17,7 +17,7 @@ export const viewport = { themeColor: '#fffff6' };
 export default function Layout({ children }) {
   return (
     <html lang="en-AU"><body>
-      <header className="inv"><div className="wrap"><Link className="logo" href="/">LUMIECREATORS</Link><nav aria-label="Main"><a href="/#brand">Brands</a><a href="/#creator">Creators</a></nav></div></header>
+      <header className="inv"><div className="wrap"><Link className="logo" href="/">LUMIECREATORS</Link><nav aria-label="Main"><a href="/#brand">Brands</a><a href="/#creator">Creators</a><Link href="/campaigns">Campaigns</Link></nav></div></header>
       {children}
       <footer><div className="wrap"><p>LumieCreators by Lumiefy, Melbourne</p><nav aria-label="Footer"><a href={'mailto:' + site.email}>{site.email}</a><a href={site.instagram}>Instagram</a><Link href="/privacy">Privacy</Link></nav></div></footer>
     </body></html>
