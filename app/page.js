@@ -3,6 +3,10 @@ import Reels from '../components/Reels.js';
 import { reels } from '../lib/reels.js';
 import { site } from '../lib/site.js';
 import { clients } from '../lib/clients.js';
+import { openCampaigns, niceDate } from '../lib/campaigns.js';
+
+// Check once an hour so closed campaigns come off the page.
+export const revalidate = 3600;
 
 const WAVES = [[8,10,26,.5],[52,40,20,.8],[98,0,12,.42],[662,20,14,.38],[708,50,24,.8],[752,0,30,.5]];
 const TICK = ['Reels','Venue launches','Tastings','Shop visits','Weekends away','Events'];
@@ -18,6 +22,7 @@ const FAQ = [
 const Steps = ({ list }) => <ol className="steps">{list.map(([a, b]) => <li key={a}><h3>{a}</h3><p>{b}</p></li>)}</ol>;
 
 export default function Home() {
+  const open = openCampaigns();
   return (
     <main>
       <section className="hero inv">
@@ -30,6 +35,16 @@ export default function Home() {
           <p className="lead">We connect food and lifestyle creators with the restaurants, cafes, shops and events worth talking about.</p>
           <div className="row"><a className="btn go" href="#brand">I’m a brand</a><a className="btn" href="#creator">I’m a creator</a></div></div>
       </section>
+
+      {open.length > 0 && <section className="sec" id="campaigns"><div className="wrap">
+        <div className="top"><h2>Campaigns open now</h2><p>Creators, pick one and apply. It’s free.</p></div>
+        {open.map(c => <article className="camp" key={c.id}>
+          <div className="who">{c.logo && <img src={`/clients/${c.logo}.webp`} alt="" width="256" height="256" />}<div><h3>{c.venue}</h3><p className="k">{c.area}</p></div></div>
+          <div><p className="lead">{c.about}</p>
+            <dl><dt>You get</dt><dd>{c.get}</dd><dt>You make</dt><dd><ul>{c.make.map(m => <li key={m}>{m}</li>)}</ul></dd><dt>When</dt><dd>{c.when}</dd>{c.closes && <><dt>Apply by</dt><dd>{niceDate(c.closes)}</dd></>}</dl>
+            <a className="btn go" href={'#apply-' + c.id}>Apply for this campaign</a><p className="note">Your posts need to say the visit was hosted.</p></div>
+        </article>)}
+      </div></section>}
 
       <section className="sec" id="reels"><div className="wrap">
         <div className="top"><h2>Made by real creators</h2><a className="btn" href={site.instagram}>@lumiecreators</a></div>
@@ -53,7 +68,7 @@ export default function Home() {
         <div><h2>For creators</h2><Steps list={CREATOR} /><a className="btn go" href="#creator">Apply to join</a></div>
       </div></section>
 
-      <section className="sec" id="join"><div className="wrap join"><div><h2>Tell us about you</h2><p className="lead">A real person on the Lumie team reads every one.</p></div><div><Forms /></div></div></section>
+      <section className="sec" id="join"><div className="wrap join"><div><h2>Tell us about you</h2><p className="lead">A real person on the Lumie team reads every one.</p></div><div><Forms campaigns={open.map(c => ({ id: c.id, venue: c.venue }))} /></div></div></section>
 
       <section className="sec inv"><div className="wrap join"><h2>Questions</h2><div>{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
     </main>

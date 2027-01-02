@@ -11,7 +11,8 @@ const Field = ({ id, label, error, optional, wide, children }) => (
   </div>
 );
 
-export default function Forms() {
+export default function Forms({ campaigns = [] }) {
+  const [campaign, setCampaign] = useState('');
   const [kind, setKind] = useState('brand');
   const [errors, setErrors] = useState({});
   const [state, setState] = useState('idle'); // idle, sending, done
@@ -19,11 +20,12 @@ export default function Forms() {
   const done = useRef(null);
 
   useEffect(() => {
-    const read = () => { const h = location.hash; if (h === '#creator' || h === '#brand') { setKind(h.slice(1)); setErrors({}); setProblem(''); setState(s => s === 'done' ? 'idle' : s); document.getElementById('join')?.scrollIntoView(); } };
+    const read = () => { const h = location.hash, pick = h.startsWith('#apply-') ? campaigns.find(c => '#apply-' + c.id === h) : null; if (pick || h === '#creator' || h === '#brand') { setKind(pick ? 'creator' : h.slice(1)); if (pick) setCampaign(pick.id); setErrors({}); setProblem(''); setState(s => s === 'done' ? 'idle' : s); document.getElementById('join')?.scrollIntoView(); } };
     // A second click on the same link doesn't change the address, so handle that too.
-    const again = e => { const a = e.target.closest?.('a[href$="#brand"],a[href$="#creator"]'); if (a && a.hash === location.hash && a.pathname === location.pathname) { e.preventDefault(); read(); } };
+    const again = e => { const a = e.target.closest?.('a[href$="#brand"],a[href$="#creator"],a[href^="#apply-"]'); if (a && a.hash === location.hash && a.pathname === location.pathname) { e.preventDefault(); read(); } };
     read(); addEventListener('hashchange', read); document.addEventListener('click', again);
     return () => { removeEventListener('hashchange', read); document.removeEventListener('click', again); };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => { if (state === 'done') { done.current?.focus({ preventScroll: true }); done.current?.scrollIntoView({ block: 'center', behavior: 'instant' }); } }, [state]);
 
@@ -72,6 +74,7 @@ export default function Forms() {
         </div>
       ) : (
         <form key={kind} onSubmit={send} noValidate>
+          {kind === 'creator' && campaigns.length > 0 && <Field id="campaign" label="Which campaign?" wide><select {...p('campaign')} value={campaign} onChange={e => setCampaign(e.target.value)}><option value="">Any that suit me</option>{campaigns.map(c => <option key={c.id} value={c.id}>{c.venue}</option>)}</select></Field>}
           {input('name', 'Your name', { auto: 'name' })}
           {input('email', 'Email', { type: 'email', auto: 'email', max: 200 })}
           {kind === 'brand' ? <>
@@ -91,7 +94,7 @@ export default function Forms() {
             {ticks('styles', 'Your style', STYLES, true)}
             {input('rate', 'Your usual rate for a reel', { optional: true, wide: true, hint: 'For example $350' })}
           </>}
-          <Field id="message" label={kind === 'brand' ? 'What are you promoting?' : 'What would you love to make?'} optional wide><textarea {...p('message')} maxLength={2000} rows={4} /></Field>
+          <Field id="message" label={kind === 'brand' ? 'What are you promoting?' : campaign ? 'When could you visit, and what would you make?' : 'What would you love to make?'} optional wide><textarea {...p('message')} maxLength={2000} rows={4} /></Field>
           <div className="trap" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
           {kind === 'creator' && agree('is_adult', 'I’m 18 or over.')}
           {agree('consent', <>LumieCreators can contact me about collabs and keep my details as described in the <a href="/privacy">privacy policy</a>.</>)}
