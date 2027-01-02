@@ -2,9 +2,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { LuluFace } from './LuluMascot.js';
 
+const KEY = 'lulu-chat';
+const keep = x => { try { x ? sessionStorage.setItem(KEY, JSON.stringify(x)) : sessionStorage.removeItem(KEY); } catch {} };
+const kept = () => { try { return JSON.parse(sessionStorage.getItem(KEY)); } catch { return null; } };
+
 // The chat box itself, shared by brands and creators.
+// as: 'brand' or 'creator'. full: they're logged in, so Lulu can show results. If not, the chat is kept in this browser tab
+// while they log in, then carries on by itself.
 // wrote: what Lulu wrote in an answer (a brief or an application), so it can change it when asked.
-export default function LuluChat({ hello, start, extra, wrote, onAnswer, onRestart, note }) {
+export default function LuluChat({ hello, start, as, full, wrote, onAnswer, onRestart, note }) {
   const [chat, setChat] = useState([]); // person, Lulu, person, Lulu
   const [tips, setTips] = useState(start);
   const [draft, setDraft] = useState('');
@@ -13,19 +19,20 @@ export default function LuluChat({ hello, start, extra, wrote, onAnswer, onResta
   const log = useRef(null), box = useRef(null), run = useRef(0);
   useEffect(() => { log.current?.scrollTo({ top: log.current.scrollHeight }); }, [chat, busy]);
 
-  async function say(words) {
+  async function say(words, from = chat) {
     const text = words.trim();
     if (!text || busy) return;
-    const next = [...chat, { text }], id = ++run.current;
+    const next = [...from, { text }], id = ++run.current;
     setChat(next); setDraft(''); setTips([]); setProblem(''); setBusy(true);
     let failed = 'You seem to be offline. Please press Send again.';
     try {
-      const r = await fetch('/api/lulu', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...extra, messages: next.map(m => ({ text: m.full ?? m.text })) }) });
+      const r = await fetch('/api/lulu', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ as, messages: next.map(m => ({ text: m.full ?? m.text })) }) });
       const d = await r.json().catch(() => ({}));
       if (id !== run.current) return;
       if (r.ok) {
         const more = wrote(d);
-        setChat([...next, { text: d.reply, full: more ? d.reply + '\n\n' + more : d.reply }]);
+        const all = [...next, { text: d.reply, full: more ? d.reply + '\n\n' + more : d.reply }];
+        setChat(all); if (!full) keep({ as, chat: all, ready: d.ready });
         setTips(d.suggestions); onAnswer(d);
         setBusy(false); box.current?.focus({ preventScroll: true });
         return;
@@ -33,9 +40,18 @@ export default function LuluChat({ hello, start, extra, wrote, onAnswer, onResta
       failed = d.error ?? 'Something went wrong. Please press Send again.';
     } catch {}
     if (id !== run.current) return;
-    setChat(chat); setDraft(text); setTips(tips); setProblem(failed); setBusy(false);
+    setChat(from); setDraft(text); setTips(tips); setProblem(failed); setBusy(false);
   }
-  const restart = () => { run.current++; setChat([]); setTips(start); setDraft(''); setProblem(''); setBusy(false); onRestart(); };
+  useEffect(() => {
+    const old = kept();
+    if (old?.as !== as || !old.chat?.length) return;
+    setChat(old.chat); setTips([]);
+    if (!full) { if (old.ready) onAnswer({ ready: true }); return; }
+    keep(null);
+    if (old.ready) say('I’ve logged in. Please show me my results.', old.chat);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const restart = () => { run.current++; keep(null); setChat([]); setTips(start); setDraft(''); setProblem(''); setBusy(false); onRestart(); };
 
   return (
     <div className="ai-in">

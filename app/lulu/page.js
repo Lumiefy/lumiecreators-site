@@ -16,5 +16,5 @@ export default async function Page({ searchParams }) {
   const { list, total, gate } = await visibleCreators(me, site.preview);
   // Without a choice in the link, go by how they logged in.
   const start = q.as === 'brand' || q.as === 'creator' ? q.as : me?.roles.includes('creator') && !me.roles.includes('brand') ? 'creator' : 'brand';
-  return <main><LuluPage start={start} creators={await addPhotos(list)} total={total} gate={gate} locked={site.login} campaigns={(!site.login || me?.roles.includes('creator') ? openCampaigns() : []).map(c => ({ ...c, by: c.closes && niceDate(c.closes) }))} /></main>;
+  return <main><LuluPage start={start} creators={await addPhotos(list)} total={total} gate={gate} locked={site.login} creatorIn={!!me?.roles.includes('creator')} campaigns={(!site.login || me?.roles.includes('creator') ? openCampaigns() : []).map(c => ({ ...c, by: c.closes && niceDate(c.closes) }))} /></main>;
 }

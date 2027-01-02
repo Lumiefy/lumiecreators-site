@@ -13,7 +13,7 @@ const Switch = ({ as, set }) => <div className="switch" role="group" aria-label=
 </div>;
 
 // The Ask Lulu page. Brands and creators each get their own chat, results and form.
-export default function LuluPage({ start, creators, total, gate, campaigns, locked }) {
+export default function LuluPage({ start, creators, total, gate, campaigns, locked, creatorIn }) {
   const [as, setAs] = useState(start);
   const [picks, setPicks] = useState([]);
   const [brief, setBrief] = useState('');
@@ -25,7 +25,7 @@ export default function LuluPage({ start, creators, total, gate, campaigns, lock
     <>
       <section className="sec inv camps lulu-page"><div className="wrap">
         <h1>Ask Lulu</h1>
-        <p className="lead">Lulu is our AI helper. Tell us who you are to get started.</p>
+        <p className="lead">Lulu is our AI helper. Tell us who you are and start chatting. No login needed until your results are ready.</p>
         <Switch as={as} set={change} />
         {brand ? <>
           <Lulu gate={gate} sample={sample} onBrief={setBrief}>{m => {
@@ -34,9 +34,9 @@ export default function LuluPage({ start, creators, total, gate, campaigns, lock
               <div className="row"><button type="button" aria-label={`View ${c.name}`} onClick={() => open(c.id)}>View profile</button>{!c.sample && <button type="button" className={'pick' + (on ? ' go' : '')} aria-pressed={on} aria-label={`Pick ${c.name}`} onClick={() => toggle(c.id)}>{on ? 'Picked' : 'Pick'}</button>}</div></li>;
           }}</Lulu>
           {(gate === 'ask' || gate === 'waiting') && <Gate step={gate} total={total} sample={sample} lulu />}
-          {!gate && creators.map(c => <Creator key={c.id} c={c} on={picks.includes(c.id)} toggle={toggle} sheet />)}
+          {creators.map(c => <Creator key={c.id} c={c} on={picks.includes(c.id)} toggle={toggle} sheet />)}
         </> : <>
-          <LuluCreator campaigns={campaigns} />
+          <LuluCreator campaigns={campaigns} full={creatorIn} />
           {campaigns.map(c => <Campaign key={c.id} c={c} sheet />)}
         </>}
       </div></section>
