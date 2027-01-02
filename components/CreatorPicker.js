@@ -3,6 +3,7 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import { finds } from '../lib/search.js';
 import Forms from './Forms.js';
 import Gate from './Gate.js';
+import Lock from './Lock.js';
 import LuluPreview from './LuluPreview.js';
 import LuluStrip from './LuluStrip.js';
 
@@ -89,7 +90,8 @@ export default function CreatorPicker({ creators, total, gate, ai }) {
         {!gate && creators.length > 0 && <div className="count"><p role="status">{shown.length} {sample ? 'example' : 'creator'}{shown.length === 1 ? '' : 's'}</p>{filtered && <button type="button" onClick={clear}>Clear filters</button>}</div>}
         {shown.length > 0 && <ul className="cards">{shown.map(c => <Creator key={c.id} c={c} on={picks.includes(c.id)} toggle={toggle} />)}</ul>}
         {creators.length > 0 && !shown.length && <div className="none"><p className="lead">No creators match that yet. Try fewer filters, or tell us who you need below.</p></div>}
-        {gate && <Gate step={gate} total={total} sample={sample} />}
+        {gate && total > creators.length && <Lock kind="creators" count={total - creators.length} sample={sample} step={gate === 'login' ? undefined : gate} />}
+        {(gate === 'ask' || gate === 'waiting') && <Gate step={gate} total={total} sample={sample} />}
         <p className="lead join-us">Are you a creator? <a href="/campaigns">See open campaigns</a></p>
         {picked.length > 0 && <div className="bar" role="status"><span>{picked.length} picked</span><a className="btn go" href="#join">Next</a></div>}
       </div></section>

@@ -91,7 +91,7 @@ export default function Forms({ campaigns = [], only, message, locked, picked = 
         </div>
       ) : (
         <form key={kind} onSubmit={send} noValidate>
-          {out && campaigns.length > 0 && <p className="wide">Want a campaign that’s open now? <a href="/login?as=creator">Log in</a> to apply for it. Or join here and we’ll match you.</p>}
+          {out && <p className="wide">Want a campaign that’s open now? <a href="/login?as=creator">Log in</a> to apply for it. Or join here and we’ll match you.</p>}
           {!out && kind === 'creator' && campaigns.length > 0 && <Field id="campaign" label="Which campaign?" wide><select {...p('campaign')} value={campaign} onChange={e => setCampaign(e.target.value)}><option value="">Any that suit me</option>{campaigns.map(c => <option key={c.id} value={c.id}>{c.venue}</option>)}</select></Field>}
           {kind === 'brand' && picked.length > 0 && <div className="wide" role="group" aria-label="Creators you picked"><p className="k">Creators you picked</p><div className="ticks">{picked.map(c => <button type="button" key={c.id} aria-label={`Remove ${c.name}`} onClick={() => onDrop(c.id)}>{c.name} ×</button>)}</div></div>}
           {input('name', 'Your name', { auto: 'name' })}
