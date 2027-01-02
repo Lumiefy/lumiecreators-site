@@ -50,7 +50,7 @@ const matches = (c, search) => { const all = plain([c.name, c.suburb, c.short, c
 const SIZES = [['Under 5,000', 0, 5000], ['5,000 to 20,000', 5000, 20000], ['20,000 or more', 20000, Infinity]];
 const Choose = ({ id, label, value, set, list }) => <div><label htmlFor={id}>{label}</label><select id={id} value={value} onChange={e => set(e.target.value)}><option value="">Any</option>{list.map(x => <option key={x}>{x}</option>)}</select></div>;
 
-export default function CreatorPicker({ creators }) {
+export default function CreatorPicker({ creators, total, locked }) {
   const [picks, setPicks] = useState([]);
   const [cover, setCover] = useState('');
   const [search, setSearch] = useState('');
@@ -72,15 +72,16 @@ export default function CreatorPicker({ creators }) {
       <section className="sec inv camps"><div className="wrap">
         <h1>{creators.length ? <>Choose your<br />creators</> : 'Creators'}</h1>
         <p className="lead">{sample ? 'Real profiles are coming soon. These examples show how they’ll look. Tell us what you need below and we’ll hand-pick creators for you.' : creators.length ? 'Brands, pick the creators you like and tell us about your campaign. We’ll check they’re free and get back to you.' : 'Profiles are on their way. Tell us what you need below and we’ll hand-pick creators for you.'}</p>
-        {creators.length > 0 && <div className="find" role="search"><div><label htmlFor="find">Search creators</label><input id="find" type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Try desserts, events or a suburb" autoComplete="off" maxLength={80} /></div>
+        {!locked && creators.length > 0 && <div className="find" role="search"><div><label htmlFor="find">Search creators</label><input id="find" type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Try desserts, events or a suburb" autoComplete="off" maxLength={80} /></div>
           {styles.length > 1 && <Choose id="style" label="Style" value={style} set={setStyle} list={styles} />}
           {suburbs.length > 1 && <Choose id="area" label="Suburb" value={suburb} set={setSuburb} list={suburbs} />}
           {creators.some(c => c.followers) && <Choose id="size" label="Followers" value={size} set={setSize} list={SIZES.map(x => x[0])} />}
         </div>}
-        {covers.length > 1 && <div className="row filter" role="group" aria-label="Show creators who cover">{['', ...covers].map(x => <button type="button" key={x} className={cover === x ? 'go' : ''} aria-pressed={cover === x} onClick={() => setCover(x)}>{x || 'All'}</button>)}</div>}
-        {creators.length > 0 && <div className="count"><p role="status">{shown.length} {sample ? 'example' : 'creator'}{shown.length === 1 ? '' : 's'}</p>{filtered && <button type="button" onClick={clear}>Clear filters</button>}</div>}
+        {!locked && covers.length > 1 && <div className="row filter" role="group" aria-label="Show creators who cover">{['', ...covers].map(x => <button type="button" key={x} className={cover === x ? 'go' : ''} aria-pressed={cover === x} onClick={() => setCover(x)}>{x || 'All'}</button>)}</div>}
+        {!locked && creators.length > 0 && <div className="count"><p role="status">{shown.length} {sample ? 'example' : 'creator'}{shown.length === 1 ? '' : 's'}</p>{filtered && <button type="button" onClick={clear}>Clear filters</button>}</div>}
         {shown.length > 0 && <ul className="cards">{shown.map(c => <Creator key={c.id} c={c} on={picks.includes(c.id)} toggle={toggle} />)}</ul>}
         {creators.length > 0 && !shown.length && <div className="none"><p className="lead">No creators match that yet. Try fewer filters, or tell us who you need below.</p></div>}
+        {locked && <div className="gate"><div><h2>See all {total} {sample ? 'examples' : 'creators'}</h2><p className="lead">Brands log in to see everyone, search and filter. It’s free.</p></div><a className="btn go" href="/login?as=brand">Log in as a brand</a></div>}
         <p className="lead join-us">Are you a creator? <a href="/#creator">Apply to join</a></p>
         {picked.length > 0 && <div className="bar" role="status"><span>{picked.length} picked</span><a className="btn go" href="#join">Next</a></div>}
       </div></section>

@@ -58,7 +58,7 @@ export default function Home() {
         <div><h2>For creators</h2><Steps list={CREATOR} /><a className="btn go" href="#creator">Apply to join</a></div>
       </div></section>
 
-      <section className="sec" id="join"><div className="wrap join"><div><h2>Tell us about you</h2><p className="lead">A real person on the Lumie team reads every one.</p></div><div><Forms campaigns={open.map(c => ({ id: c.id, venue: c.venue }))} /></div></div></section>
+      <section className="sec" id="join"><div className="wrap join"><div><h2>Tell us about you</h2><p className="lead">A real person on the Lumie team reads every one.</p></div><div><Forms campaigns={site.login ? [] : open.map(c => ({ id: c.id, venue: c.venue }))} /></div></div></section>
 
       <section className="sec inv"><div className="wrap join"><h2>Questions</h2><div>{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
     </main>

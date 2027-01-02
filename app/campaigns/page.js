@@ -1,5 +1,6 @@
 import CampaignGrid from '../../components/CampaignGrid.js';
 import Forms from '../../components/Forms.js';
+import { site } from '../../lib/site.js';
 import { openCampaigns, niceDate } from '../../lib/campaigns.js';
 
 const title = 'Campaigns', description = 'Open creator campaigns with Melbourne restaurants, cafes and events. Pick one and apply for free.';
@@ -17,7 +18,7 @@ export default function Campaigns() {
         <p className="lead">{open.length ? 'Creators, pick one and apply. It’s free.' : 'Nothing is open right now. Apply below and we’ll get in touch when something suits you.'}</p>
         {open.length > 0 && <CampaignGrid campaigns={open.map(c => ({ ...c, by: c.closes && niceDate(c.closes) }))} />}
       </div></section>
-      <section className="sec" id="join"><div className="wrap join"><div><h2>Apply</h2><p className="lead">A real person on the Lumie team reads every one.</p></div><div><Forms only="creator" campaigns={open.map(c => ({ id: c.id, venue: c.venue }))} /></div></div></section>
+      <section className="sec" id="join"><div className="wrap join"><div><h2>Apply</h2><p className="lead">A real person on the Lumie team reads every one.</p></div><div><Forms only="creator" locked={site.login} campaigns={open.map(c => ({ id: c.id, venue: c.venue }))} /></div></div></section>
     </main>
   );
 }

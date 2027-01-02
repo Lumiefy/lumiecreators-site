@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { CATEGORIES, AUDIENCES, GOALS, BUDGETS, STYLES } from '../lib/options.js';
 import { site } from '../lib/site.js';
+import { useMe } from './Me.js';
 
 const Field = ({ id, label, error, optional, wide, children }) => (
   <div className={'field' + (wide ? ' wide' : '')}>
@@ -11,12 +12,13 @@ const Field = ({ id, label, error, optional, wide, children }) => (
   </div>
 );
 
-export default function Forms({ campaigns = [], only, picked = [], onDrop, onSent }) {
+export default function Forms({ campaigns = [], only, locked, picked = [], onDrop, onSent }) {
   const [campaign, setCampaign] = useState('');
   const [kind, setKind] = useState(only ?? 'brand');
   const [errors, setErrors] = useState({});
   const [state, setState] = useState('idle'); // idle, sending, done
   const [problem, setProblem] = useState('');
+  const me = useMe();
   const [profile, setProfile] = useState(false);
   const done = useRef(null);
 
@@ -62,6 +64,10 @@ export default function Forms({ campaigns = [], only, picked = [], onDrop, onSen
   );
   const agree = (id, children) => <div className="wide"><label className="agree"><input type="checkbox" {...p(id)} /><span>{children}</span></label>{errors[id] && <p className="err" id={id + '-err'}>{errors[id]}</p>}</div>;
 
+  if (locked && !me?.roles.includes('creator')) return me === undefined ? <p className="lead">One moment.</p> : (
+    <div className="done"><h3>Log in to apply</h3><p>It’s free, and there’s no password. We’ll email you a code.</p><a className="btn go" href={'/login?as=creator' + (campaign ? '&campaign=' + campaign : '')}>Log in as a creator</a></div>
+  );
+
   return (
     <>
       {!only && <div className="switch" role="group" aria-label="I am a">
@@ -80,7 +86,7 @@ export default function Forms({ campaigns = [], only, picked = [], onDrop, onSen
           {kind === 'creator' && campaigns.length > 0 && <Field id="campaign" label="Which campaign?" wide><select {...p('campaign')} value={campaign} onChange={e => setCampaign(e.target.value)}><option value="">Any that suit me</option>{campaigns.map(c => <option key={c.id} value={c.id}>{c.venue}</option>)}</select></Field>}
           {kind === 'brand' && picked.length > 0 && <div className="wide" role="group" aria-label="Creators you picked"><p className="k">Creators you picked</p><div className="ticks">{picked.map(c => <button type="button" key={c.id} aria-label={`Remove ${c.name}`} onClick={() => onDrop(c.id)}>{c.name} ×</button>)}</div></div>}
           {input('name', 'Your name', { auto: 'name' })}
-          {input('email', 'Email', { type: 'email', auto: 'email', max: 200 })}
+          {locked ? <div className="field"><label htmlFor="email">Email</label><input id="email" name="email" value={me.email} readOnly /></div> : input('email', 'Email', { type: 'email', auto: 'email', max: 200 })}
           {kind === 'brand' ? <>
             {input('business', 'Business name', { auto: 'organization', max: 150 })}
             {input('phone', 'Phone', { type: 'tel', auto: 'tel', optional: true, max: 40 })}

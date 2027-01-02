@@ -10,13 +10,13 @@ export default function Privacy() {
       <h1>Privacy policy</h1>
       <p>This policy explains what {who}, collects through this website and what we do with it.</p>
       <h2>What we collect</h2>
-      <p>We collect what you put in our forms. For brands, that’s your name, business, contact details, location, budget and goals. For creators, it’s your name, email, social accounts, location, follower count, rates and the kind of work you make. Our hosting provider also records basic technical details, such as IP addresses, to keep the site running and secure.</p>
+      <p>We collect what you put in our forms. For brands, that’s your name, business, contact details, location, budget and goals. For creators, it’s your name, email, social accounts, location, follower count, rates and the kind of work you make. If you log in, we keep your email address and whether you’re a brand or a creator, and we use cookies to keep you logged in for 14 days. Our hosting provider also records basic technical details, such as IP addresses, to keep the site running and secure.</p>
       <h2>Why we use it</h2>
       <p>We use your details to reply to you, match brands with creators and arrange collabs. We don’t sell your information.</p>
       <h2>Who sees it</h2>
       <p>The Lumie team can see your details. When there’s a possible match, we may share a creator’s name, social accounts, style and rate with the brand, or a brand’s campaign details with the creator. We don’t pass on your email or phone number until you’ve agreed to the introduction. If you’re a creator and you agree to it, we show your profile on our public Creators page. That can include your name, photo, suburb, social accounts, follower count and work. Ask us at any time and we’ll take it down.</p>
       <h2>Where it’s kept</h2>
-      <p>Sign-ups are stored with Supabase, and this website runs on Vercel. These companies may handle information outside Australia, including in the United States. Our home page also shows videos from Instagram. When they load, Instagram’s owner, Meta, can receive details such as your IP address and may use cookies, as its own privacy policy explains.</p>
+      <p>Sign-ups and logins are stored with Supabase, and this website runs on Vercel. These companies may handle information outside Australia, including in the United States. Our home page also shows videos from Instagram. When they load, Instagram’s owner, Meta, can receive details such as your IP address and may use cookies, as its own privacy policy explains.</p>
       <h2>How long we keep it</h2>
       <p>We keep your details while you’re working with us or waiting for a match. You can ask us to delete them at any time.</p>
       <h2>Your choices</h2>
