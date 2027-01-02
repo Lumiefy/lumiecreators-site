@@ -34,7 +34,7 @@ export default function Home() {
       <section className="sec" id="reels"><div className="wrap">
         <div className="top"><h2>Made by real creators</h2><a className="btn" href={site.instagram}>@lumiecreators</a></div>
         {reels.length > 0 && <Reels reels={reels} />}
-        <div className="ig"><iframe src={site.instagram + 'embed/'} title="Latest creator videos from @lumiecreators on Instagram" loading="lazy" allow="encrypted-media; picture-in-picture" allowFullScreen /></div>
+        <div className="ig"><iframe src={site.instagram + 'embed/'} title="Latest creator videos from @lumiecreators on Instagram" loading="lazy" scrolling="no" allow="encrypted-media; picture-in-picture" allowFullScreen /></div>
         <p className="lead">The latest from our creators. Tap a video to watch it on Instagram.</p>
       </div></section>
 
