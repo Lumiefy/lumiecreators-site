@@ -4,8 +4,8 @@ import { finds } from '../lib/search.js';
 import Forms from './Forms.js';
 import Gate from './Gate.js';
 import Lock from './Lock.js';
-import LuluPreview from './LuluPreview.js';
-import LuluStrip from './LuluStrip.js';
+import LumiePreview from './LumiePreview.js';
+import LumieStrip from './LumieStrip.js';
 
 export const Pic = ({ c }) => c.sample ? <span className="k">Photo</span> : c.photo ? <img className="photo" src={c.photo} alt="" /> : <span className="initial">{c.name[0]}</span>;
 
@@ -79,8 +79,8 @@ export default function CreatorPicker({ creators, total, gate, ai }) {
       <section className="sec inv camps"><div className="wrap">
         <h1>{creators.length ? <>Choose your<br />creators</> : 'Creators'}</h1>
         <p className="lead">{sample ? 'Real profiles are coming soon. These examples show how they’ll look. Tell us what you need below and we’ll hand-pick creators for you.' : creators.length ? 'Brands, pick the creators you like and tell us about your campaign. We’ll check they’re free and get back to you.' : 'Profiles are on their way. Tell us what you need below and we’ll hand-pick creators for you.'}</p>
-        {!ai && <LuluPreview />}
-        {ai && <LuluStrip as="brand">Not sure who to pick? Lulu can suggest an idea, write your brief and find creators who fit.</LuluStrip>}
+        {!ai && <LumiePreview />}
+        {ai && <LumieStrip as="brand">Not sure who to pick? Lumie can suggest an idea, write your brief and find creators who fit.</LumieStrip>}
         {!gate && creators.length > 0 && <div className="find" role="search"><div><label htmlFor="find">Search creators</label><input id="find" type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Try desserts, events or a suburb" autoComplete="off" maxLength={80} /></div>
           {styles.length > 1 && <Choose id="style" label="Style" value={style} set={setStyle} list={styles} />}
           {suburbs.length > 1 && <Choose id="area" label="Suburb" value={suburb} set={setSuburb} list={suburbs} />}
@@ -95,7 +95,7 @@ export default function CreatorPicker({ creators, total, gate, ai }) {
         <p className="lead join-us">Are you a creator? <a href="/campaigns">See open campaigns</a></p>
         {picked.length > 0 && <div className="bar" role="status"><span>{picked.length} picked</span><a className="btn go" href="#join">Next</a></div>}
       </div></section>
-      <section className="sec" id="join"><div className="wrap join"><div><h2>Your campaign</h2><p className="lead">A real person on the Lumie team reads every one.</p></div><div><Forms only="brand" picked={picked} onDrop={toggle} onSent={() => setPicks([])} /></div></div></section>
+      <section className="sec" id="join"><div className="wrap join"><div><h2>Your campaign</h2><p className="lead">A real person on the LumieCreators team reads every one.</p></div><div><Forms only="brand" picked={picked} onDrop={toggle} onSent={() => setPicks([])} /></div></div></section>
     </>
   );
 }

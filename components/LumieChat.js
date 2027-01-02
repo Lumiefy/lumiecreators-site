@@ -1,17 +1,17 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { LuluFace } from './LuluMascot.js';
+import { LumieFace } from './LumieMascot.js';
 
-const KEY = 'lulu-chat';
+const KEY = 'lumie-chat';
 const keep = x => { try { x ? sessionStorage.setItem(KEY, JSON.stringify(x)) : sessionStorage.removeItem(KEY); } catch {} };
 const kept = () => { try { return JSON.parse(sessionStorage.getItem(KEY)); } catch { return null; } };
 
 // The chat box itself, shared by brands and creators.
-// as: 'brand' or 'creator'. full: they're logged in, so Lulu can show results. If not, the chat is kept in this browser tab
+// as: 'brand' or 'creator'. full: they're logged in, so Lumie can show results. If not, the chat is kept in this browser tab
 // while they log in, then carries on by itself.
-// wrote: what Lulu wrote in an answer (a brief or an application), so it can change it when asked.
-export default function LuluChat({ hello, start, as, full, wrote, onAnswer, onRestart, note }) {
-  const [chat, setChat] = useState([]); // person, Lulu, person, Lulu
+// wrote: what Lumie wrote in an answer (a brief or an application), so it can change it when asked.
+export default function LumieChat({ hello, start, as, full, wrote, onAnswer, onRestart, note }) {
+  const [chat, setChat] = useState([]); // person, Lumie, person, Lumie
   const [tips, setTips] = useState(start);
   const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
@@ -26,7 +26,7 @@ export default function LuluChat({ hello, start, as, full, wrote, onAnswer, onRe
     setChat(next); setDraft(''); setTips([]); setProblem(''); setBusy(true);
     let failed = 'You seem to be offline. Please press Send again.';
     try {
-      const r = await fetch('/api/lulu', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ as, messages: next.map(m => ({ text: m.full ?? m.text })) }) });
+      const r = await fetch('/api/lumie', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ as, messages: next.map(m => ({ text: m.full ?? m.text })) }) });
       const d = await r.json().catch(() => ({}));
       if (id !== run.current) return;
       if (r.ok) {
@@ -55,10 +55,10 @@ export default function LuluChat({ hello, start, as, full, wrote, onAnswer, onRe
 
   return (
     <div className="ai-in">
-      <div className="talk" ref={log} role="log" tabIndex={0} aria-label="Chat with Lulu">
-        <p className="them"><LuluFace />{hello}</p>
-        {chat.map((m, i) => <p key={i} className={i % 2 ? 'them' : 'you'}>{i % 2 ? <LuluFace /> : null}{m.text}</p>)}
-        {busy && <p className="them wait"><LuluFace />Lulu is thinking</p>}
+      <div className="talk" ref={log} role="log" tabIndex={0} aria-label="Chat with Lumie">
+        <p className="them"><LumieFace />{hello}</p>
+        {chat.map((m, i) => <p key={i} className={i % 2 ? 'them' : 'you'}>{i % 2 ? <LumieFace /> : null}{m.text}</p>)}
+        {busy && <p className="them wait"><LumieFace />Lumie is thinking</p>}
       </div>
       {tips.length > 0 && <div className="tips">{tips.map(t => <button type="button" key={t} onClick={() => say(t)}>{t}</button>)}</div>}
       <form onSubmit={e => { e.preventDefault(); say(draft); }}>

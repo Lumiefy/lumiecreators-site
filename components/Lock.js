@@ -15,7 +15,7 @@ export default function Lock({ kind, count, step, sample }) {
   // A shared link such as /campaigns#analog asks them to log in, then takes them to that campaign.
   useEffect(() => {
     if (kind !== 'campaigns') return;
-    const read = () => { const m = location.hash.match(/^#(?:apply-)?([a-z0-9-]+)$/); if (m && m[1] !== 'join' && m[1] !== 'lulu') { setId(m[1]); show(); } };
+    const read = () => { const m = location.hash.match(/^#(?:apply-)?([a-z0-9-]+)$/); if (m && m[1] !== 'join' && m[1] !== 'lumie') { setId(m[1]); show(); } };
     read(); addEventListener('hashchange', read); return () => removeEventListener('hashchange', read);
   }, [kind]);
   const inside = <span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3" /></svg><b>{t.what(count, sample)}</b><u>{step === 'waiting' ? 'We’re checking your details' : step === 'ask' ? 'Ask for access' : `Log in to see ${count === 1 ? 'it' : 'them'}`}</u></span>;

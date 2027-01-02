@@ -3,8 +3,8 @@ import '@fontsource-variable/sometype-mono';
 import './globals.css';
 import Link from 'next/link';
 import { site } from '../lib/site.js';
-import { aiReady } from '../lib/lulu.js';
-import LuluBuddy from '../components/LuluBuddy.js';
+import { aiReady } from '../lib/lumie.js';
+import LumieBuddy from '../components/LumieBuddy.js';
 import { LogButton } from '../components/Me.js';
 
 const title = 'LumieCreators | Melbourne food and lifestyle creators';
@@ -20,9 +20,9 @@ export const viewport = { themeColor: '#fffff6' };
 export default function Layout({ children }) {
   return (
     <html lang="en-AU"><body>
-      <header className={'inv' + (site.login ? ' has-log' : '')}><div className="wrap"><Link className="logo" href="/">LUMIECREATORS</Link><nav aria-label="Main"><Link href="/">Home</Link><a className="lulu" href={aiReady() ? '/lulu' : '/#lulu'}>Ask Lulu</a><Link href="/gallery">Gallery</Link><Link href="/creators">For brands</Link><Link href="/campaigns">For creators</Link></nav>{site.login && <LogButton />}</div></header>
+      <header className={'inv' + (site.login ? ' has-log' : '')}><div className="wrap"><Link className="logo" href="/">LUMIECREATORS</Link><nav aria-label="Main"><Link href="/">Home</Link><a className="lumie" href={aiReady() ? '/lumie' : '/#lumie'}>Ask Lumie</a><Link href="/gallery">Gallery</Link><Link href="/creators">For brands</Link><Link href="/campaigns">For creators</Link></nav>{site.login && <LogButton />}</div></header>
       {children}
-      <LuluBuddy on={aiReady()} href={aiReady() ? '/lulu' : '/#lulu'} />
+      <LumieBuddy on={aiReady()} href={aiReady() ? '/lumie' : '/#lumie'} />
       <footer><div className="wrap"><p>LumieCreators by Lumiefy, Melbourne</p><nav aria-label="Footer"><a href={'mailto:' + site.email}>{site.email}</a><a href={site.instagram}>Instagram</a><Link href="/privacy">Privacy</Link></nav></div></footer>
     </body></html>
   );

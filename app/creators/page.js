@@ -1,6 +1,6 @@
 import CreatorPicker from '../../components/CreatorPicker.js';
 import { visibleCreators, addPhotos } from '../../lib/people.js';
-import { aiReady } from '../../lib/lulu.js';
+import { aiReady } from '../../lib/lumie.js';
 import { readSession } from '../../lib/session.js';
 import { site } from '../../lib/site.js';
 

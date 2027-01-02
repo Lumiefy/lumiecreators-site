@@ -1,6 +1,6 @@
 import Forms from '../components/Forms.js';
-import LuluPreview from '../components/LuluPreview.js';
-import { aiReady } from '../lib/lulu.js';
+import LumiePreview from '../components/LumiePreview.js';
+import { aiReady } from '../lib/lumie.js';
 import Reels from '../components/Reels.js';
 import { reels } from '../lib/reels.js';
 import { site } from '../lib/site.js';
@@ -38,7 +38,7 @@ export default function Home() {
           <div className="row"><a className="btn go" href="#brand">I’m a brand</a><a className="btn" href="#creator">I’m a creator</a></div></div>
       </section>
 
-      <section className="sec inv lulu-home"><div className="wrap"><LuluPreview on={aiReady()} main /></div></section>
+      <section className="sec inv lumie-home"><div className="wrap"><LumiePreview on={aiReady()} main /></div></section>
 
       <section className="sec" id="reels"><div className="wrap">
         <div className="top"><h2>Made by real creators</h2><a className="btn" href={site.instagram}>@lumiecreators</a></div>
@@ -63,7 +63,7 @@ export default function Home() {
         <div><h2>For creators</h2><Steps list={CREATOR} /><div className="row"><a className="btn go" href="/campaigns">See open campaigns</a><a className="btn" href="#creator">Join</a></div></div>
       </div></section>
 
-      <section className="sec" id="join"><div className="wrap join"><div><h2>Tell us about you</h2><p className="lead">A real person on the Lumie team reads every one.</p></div><div><Forms campaigns={site.login ? [] : open.map(c => ({ id: c.id, venue: c.venue }))} /></div></div></section>
+      <section className="sec" id="join"><div className="wrap join"><div><h2>Tell us about you</h2><p className="lead">A real person on the LumieCreators team reads every one.</p></div><div><Forms campaigns={site.login ? [] : open.map(c => ({ id: c.id, venue: c.venue }))} /></div></div></section>
 
       <section className="sec inv"><div className="wrap join"><h2>Questions</h2><div>{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
     </main>
