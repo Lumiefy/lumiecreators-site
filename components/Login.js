@@ -24,7 +24,7 @@ export default function Login({ start, next, campaign }) {
     return false;
   }
   async function ask(e) { e.preventDefault(); if (busy) return; if (await post({ website: new FormData(e.currentTarget).get('website') })) { setStep('code'); setBusy(false); } }
-  async function check(e) { e.preventDefault(); if (busy) return; if (await post({ code: new FormData(e.currentTarget).get('code') })) location.assign(next ?? (role === 'brand' ? '/creators' : '/campaigns')); }
+  async function check(e) { e.preventDefault(); if (busy) return; if (await post({ code: new FormData(e.currentTarget).get('code') })) location.assign((role === start && next) || (role === 'brand' ? '/creators' : '/campaigns')); }
   async function again() { if (!busy && await post({})) { setNote('We’ve sent a new code.'); setBusy(false); } }
 
   return (

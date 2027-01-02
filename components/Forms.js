@@ -30,6 +30,11 @@ export default function Forms({ campaigns = [], only, message, locked, picked = 
     return () => { removeEventListener('hashchange', read); document.removeEventListener('click', again); };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  // Ask Lulu can fill in the message. text: what it wrote, campaign: which one it's for.
+  useEffect(() => {
+    const fill = e => { const { text, campaign: id } = e.detail; setKind('creator'); setState('idle'); if (campaigns.some(c => c.id === id)) setCampaign(id); setTimeout(() => { const m = document.getElementById('message'); if (m) { m.value = text; m.focus({ preventScroll: true }); m.scrollIntoView({ block: 'center' }); } }, 50); };
+    addEventListener('lulu-application', fill); return () => removeEventListener('lulu-application', fill);
+  }, [campaigns]);
   useEffect(() => { if (state === 'done') { done.current?.focus({ preventScroll: true }); done.current?.scrollIntoView({ block: 'center', behavior: 'instant' }); } }, [state]);
 
   const swap = k => { setKind(k); setErrors({}); setProblem(''); setState('idle'); };

@@ -17,7 +17,7 @@ function Campaign({ c }) {
         <span className="pic">{c.photo ? <img className="photo" src={`/campaigns/${c.photo}`} alt="" /> : c.logo && <img src={`/clients/${c.logo}.webp`} alt="" width="256" height="256" />}</span>
         <span className="name">{c.venue}</span><span>{c.short}</span><span className="more">View details</span>
       </button>
-      <dialog ref={box} className="inv sheet" aria-labelledby={'t-' + c.id} onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
+      <dialog ref={box} id={'d-' + c.id} className="inv sheet" aria-labelledby={'t-' + c.id} onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
         <div className="in">
           <div className="head">
             {c.logo && <img src={`/clients/${c.logo}.webp`} alt="" width="256" height="256" />}

@@ -1,4 +1,6 @@
 import CampaignGrid from '../../components/CampaignGrid.js';
+import LuluCreator from '../../components/LuluCreator.js';
+import { aiReady } from '../../lib/lulu.js';
 import Forms from '../../components/Forms.js';
 import { site } from '../../lib/site.js';
 import { openCampaigns, niceDate } from '../../lib/campaigns.js';
@@ -17,6 +19,7 @@ export default function Campaigns() {
         <h1>Campaigns{open.length > 0 && <><br />open now</>}</h1>
         <p className="lead">{open.length ? 'Creators, pick one and apply. It’s free.' : 'Nothing is open right now. Apply below and we’ll get in touch when something suits you.'}</p>
         {open.length > 0 && <CampaignGrid campaigns={open.map(c => ({ ...c, by: c.closes && niceDate(c.closes) }))} />}
+        {aiReady() && open.length > 0 && <LuluCreator campaigns={open.map(c => ({ id: c.id, venue: c.venue }))} />}
       </div></section>
       <section className="sec" id="join"><div className="wrap join"><div><h2>Apply</h2><p className="lead">A real person on the Lumie team reads every one.</p></div><div><Forms only="creator" locked={site.login} campaigns={open.map(c => ({ id: c.id, venue: c.venue }))} /></div></div></section>
     </main>
