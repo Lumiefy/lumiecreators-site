@@ -33,7 +33,9 @@ export default function Home() {
 
       <section className="sec" id="reels"><div className="wrap">
         <div className="top"><h2>Made by real creators</h2><a className="btn" href={site.instagram}>@lumiecreators</a></div>
-        {reels.length ? <Reels reels={reels} /> : <p className="lead">See what our creators have been making on Instagram.</p>}
+        {reels.length > 0 && <Reels reels={reels} />}
+        <div className="ig"><iframe src={site.instagram + 'embed/'} title="Latest creator videos from @lumiecreators on Instagram" loading="lazy" allow="encrypted-media; picture-in-picture" allowFullScreen /></div>
+        <p className="lead">The latest from our creators. Tap a video to watch it on Instagram.</p>
       </div></section>
 
       <div className="tick inv" aria-hidden="true"><div>{[0, 1, 2, 3].flatMap(n => TICK.map(t => <span key={n + t}>{t}</span>))}</div></div>

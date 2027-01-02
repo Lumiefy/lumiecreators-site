@@ -49,7 +49,7 @@ export default function Forms() {
 
   const p = id => ({ id, name: id, 'aria-invalid': errors[id] ? true : undefined, 'aria-describedby': errors[id] ? id + '-err' : undefined });
   const input = (id, label, o = {}) => <Field id={id} label={label} error={errors[id]} optional={o.optional} wide={o.wide}><input {...p(id)} type={o.type ?? 'text'} maxLength={o.max ?? 100} autoComplete={o.auto} placeholder={o.hint} inputMode={o.mode} /></Field>;
-  const select = (id, label, list, blank) => <Field id={id} label={label} error={errors[id]}><select {...p(id)} defaultValue={blank ? '' : list[0]}>{blank && <option value="" disabled>Choose one</option>}{list.map(x => <option key={x}>{x}</option>)}</select></Field>;
+  const select = (id, label, list, blank, wide) => <Field id={id} label={label} error={errors[id]} wide={wide}><select {...p(id)} defaultValue={blank ? '' : list[0]}>{blank && <option value="" disabled>Choose one</option>}{list.map(x => <option key={x}>{x}</option>)}</select></Field>;
   const ticks = (id, label, list, optional) => (
     <fieldset className="wide"><legend>{label}{optional && <span> (optional)</span>}</legend>
       <div className="ticks">{list.map(x => <label key={x}><input type="checkbox" name={id} value={x} aria-describedby={errors[id] ? id + '-err' : undefined} />{x}</label>)}</div>
@@ -81,7 +81,7 @@ export default function Forms() {
             {select('category', 'What do you do?', CATEGORIES, true)}
             {select('budget', 'Budget', BUDGETS, true)}
             {select('audience', 'Who do you want to reach?', AUDIENCES)}
-            {select('goal', 'Main goal', GOALS, true)}
+            {select('goal', 'Main goal', GOALS, true, true)}
           </> : <>
             {input('handle', 'Instagram or TikTok', { hint: '@yourname', max: 200 })}
             {input('suburb', 'Where are you based?', { hint: 'Suburb' })}
@@ -89,7 +89,7 @@ export default function Forms() {
             {input('followers', 'Followers', { optional: true, mode: 'numeric', max: 12 })}
             {ticks('categories', 'What do you cover?', CATEGORIES)}
             {ticks('styles', 'Your style', STYLES, true)}
-            {input('rate', 'Your usual rate for a reel', { optional: true, hint: 'For example $350' })}
+            {input('rate', 'Your usual rate for a reel', { optional: true, wide: true, hint: 'For example $350' })}
           </>}
           <Field id="message" label={kind === 'brand' ? 'What are you promoting?' : 'What would you love to make?'} optional wide><textarea {...p('message')} maxLength={2000} rows={4} /></Field>
           <div className="trap" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
