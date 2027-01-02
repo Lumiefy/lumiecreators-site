@@ -3,6 +3,7 @@ import { readSignup } from '../../../lib/validate.js';
 import { readForm, reply } from '../../../lib/request.js';
 import { readSession } from '../../../lib/session.js';
 import { site } from '../../../lib/site.js';
+import { visibleCreators } from '../../../lib/people.js';
 
 export const runtime = 'nodejs';
 
@@ -20,7 +21,9 @@ export async function POST(request) {
     body.email = me.email;
   }
 
-  const { errors, table, row } = readSignup(body);
+  // Only accept picks this brand was able to see.
+  const picks = body?.kind === 'brand' && Array.isArray(body.creators) && body.creators.length ? (await visibleCreators(await readSession(), site.preview)).list.filter(c => !c.sample) : [];
+  const { errors, table, row } = readSignup(body, picks);
   if (errors) return reply(422, { error: 'Please check the highlighted answers.', errors });
 
   const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_SECRET_KEY;

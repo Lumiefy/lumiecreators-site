@@ -1,15 +1,15 @@
 import CreatorPicker from '../../components/CreatorPicker.js';
-import { creators, examples } from '../../lib/creators.js';
+import { visibleCreators, addPhotos } from '../../lib/people.js';
 import { readSession } from '../../lib/session.js';
 import { site } from '../../lib/site.js';
 
 const title = 'Creators', description = 'Browse Melbourne food and lifestyle creators and pick the ones you’d like for your campaign.';
 export const metadata = { title, description, openGraph: { title: 'Creators | LumieCreators', description, url: '/creators', siteName: 'LumieCreators', locale: 'en_AU', type: 'website' } };
 
+export const dynamic = 'force-dynamic';
+
 export default async function Creators() {
-  const all = creators.length ? creators : examples;
-  // Only send the full list to a brand who has logged in. Nobody else's browser ever receives it.
-  const me = site.login ? await readSession() : null;
-  const locked = site.login && !me?.roles.includes('brand') && all.length > site.preview;
-  return <main><CreatorPicker creators={locked ? all.slice(0, site.preview) : all} total={all.length} locked={locked} /></main>;
+  // Only an approved brand's browser ever receives the full list.
+  const { list, total, gate } = await visibleCreators(site.login ? await readSession() : null, site.preview);
+  return <main><CreatorPicker creators={await addPhotos(list)} total={total} gate={gate} /></main>;
 }
