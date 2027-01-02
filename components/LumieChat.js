@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { LumieFace } from './LumieMascot.js';
+import BotBar from './BotBar.js';
 
 const KEY = 'lumie-chat';
 const keep = x => { try { x ? sessionStorage.setItem(KEY, JSON.stringify(x)) : sessionStorage.removeItem(KEY); } catch {} };
@@ -55,16 +56,21 @@ export default function LumieChat({ hello, start, as, full, wrote, onAnswer, onR
 
   return (
     <div className="ai-in">
-      <div className="talk" ref={log} role="log" tabIndex={0} aria-label="Chat with Lumie">
-        <p className="them"><LumieFace />{hello}</p>
-        {chat.map((m, i) => <p key={i} className={i % 2 ? 'them' : 'you'}>{i % 2 ? <LumieFace /> : null}{m.text}</p>)}
-        {busy && <p className="them wait"><LumieFace />Lumie is thinking</p>}
+      <div className="bot">
+        <BotBar busy={busy}>{chat.length > 0 && <button type="button" onClick={restart}>Start again</button>}</BotBar>
+        <div className="talk" ref={log} role="log" tabIndex={0} aria-label="Chat with Lumie">
+          <p className="them"><LumieFace />{hello}</p>
+          {chat.map((m, i) => <p key={i} className={i % 2 ? 'them' : 'you'}>{i % 2 ? <LumieFace /> : null}{m.text}</p>)}
+          {busy && <p className="them wait"><LumieFace /><span className="sr">Lumie is thinking</span><i /><i /><i /></p>}
+        </div>
+        {tips.length > 0 && <div className="tips">{tips.map(t => <button type="button" key={t} onClick={() => say(t)}>{t}</button>)}</div>}
+        <form onSubmit={e => { e.preventDefault(); say(draft); }}>
+          <label className="sr" htmlFor="ask">Your message</label>
+          <textarea id="ask" ref={box} rows={2} maxLength={1000} placeholder="Message Lumie" value={draft} onChange={e => setDraft(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); say(draft); } }} />
+          <button className="up" aria-label="Send" disabled={busy || !draft.trim()}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg></button>
+        </form>
+        <p className="oops" role="alert">{problem}</p>
       </div>
-      {tips.length > 0 && <div className="tips">{tips.map(t => <button type="button" key={t} onClick={() => say(t)}>{t}</button>)}</div>}
-      <form onSubmit={e => { e.preventDefault(); say(draft); }}>
-        <div className="wide"><label htmlFor="ask">Your message</label><textarea id="ask" ref={box} rows={2} maxLength={1000} value={draft} onChange={e => setDraft(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); say(draft); } }} /></div>
-        <div className="wide send"><button className="go" disabled={busy || !draft.trim()}>Send</button>{chat.length > 0 && <button type="button" onClick={restart}>Start again</button>}<p role="alert">{problem}</p></div>
-      </form>
       <p className="note">{note}</p>
     </div>
   );

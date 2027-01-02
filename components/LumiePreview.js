@@ -1,3 +1,4 @@
+import BotBar from './BotBar.js';
 import { LumieMascot, LumieFace } from './LumieMascot.js';
 
 // An example chat with Ask Lumie. on: true once the real chat works.
@@ -11,7 +12,7 @@ export default function LumiePreview({ on, main }) {
       <div><p className="k">{on ? 'AI helper for brands and creators' : 'AI helper for brands, coming soon'}</p><div className="lumie-top"><h2 id="ai-title">Ask Lumie</h2><div className="pal"><LumieMascot /></div></div>
         <p className="lead">{on ? 'Brands get a campaign idea, a brief and creators who fit. Creators get help finding a campaign and applying.' : 'Not sure which creators to work with? Have a quick chat with Lumie and get a plan for your venue.'}</p>
         {on ? <div className="row"><a className="btn go" href="/lumie?as=brand">I’m a brand</a><a className="btn" href="/lumie?as=creator">I’m a creator</a></div> : <a className="btn go" href="/#brand">Tell our team for now</a>}</div>
-      <div className="ai-in"><p className="k">Example chat</p><div className="talk show">{CHAT.map(([who, text]) => <p key={text} className={who}>{who === 'them' && <LumieFace />}{text}</p>)}</div></div>
+      <div className="ai-in"><div className="bot"><BotBar><span className="k tag">Example chat</span></BotBar><div className="talk show">{CHAT.map(([who, text]) => <p key={text} className={who}>{who === 'them' && <LumieFace />}{text}</p>)}</div></div></div>
       <ol className="ai-steps">{STEPS.map(([a, b], i) => <li key={a}><span className="k">{i + 1}</span><h3>{a}</h3><p>{b}</p></li>)}</ol>
     </section>
   );
