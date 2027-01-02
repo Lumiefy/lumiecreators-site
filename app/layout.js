@@ -1,5 +1,4 @@
 import '@fontsource-variable/inter-tight';
-import '@fontsource-variable/sometype-mono';
 import './globals.css';
 import Link from 'next/link';
 import { site } from '../lib/site.js';
