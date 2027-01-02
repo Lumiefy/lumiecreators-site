@@ -42,7 +42,7 @@ export default function Lulu({ gate, sample, onBrief, children }) {
 
   return (
     <section className="ai" id="lulu" aria-labelledby="ai-title">
-      <div><p className="k">AI campaign consultant</p><h2 id="ai-title">Ask Lulu</h2><p className="lead">Not sure what to ask for? Chat it through. Lulu suggests an idea, writes your brief and shows creators who fit.</p></div>
+      <div><p className="k">AI helper for brands</p><h2 id="ai-title">Ask Lulu</h2><p className="lead">Tell Lulu what you want to promote. You’ll get a campaign idea, a written brief and creators who fit.</p></div>
       {gate ? <div className="ai-in"><p>Ask Lulu is for approved brands.</p><a className="btn go" href={gate === 'login' ? '/login?as=brand' : '#access'}>{gate === 'login' ? 'Log in as a brand' : 'See your access'}</a></div> : (
         <div className="ai-in">
           <div className="talk" ref={log} role="log" tabIndex={0} aria-label="Chat with Lulu">

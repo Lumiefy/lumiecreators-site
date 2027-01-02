@@ -38,6 +38,8 @@ export default function Home() {
           <div className="row"><a className="btn go" href="#brand">I’m a brand</a><a className="btn" href="#creator">I’m a creator</a></div></div>
       </section>
 
+      <section className="sec inv lulu-home"><div className="wrap"><LuluPreview on={aiReady()} main /></div></section>
+
       <section className="sec" id="reels"><div className="wrap">
         <div className="top"><h2>Made by real creators</h2><a className="btn" href={site.instagram}>@lumiecreators</a></div>
         {reels.length > 0 && <Reels reels={reels} />}
@@ -59,8 +61,6 @@ export default function Home() {
         <div><h2>For brands</h2><Steps list={BRAND} /><a className="btn go" href="#brand">Find me creators</a></div>
         <div><h2>For creators</h2><Steps list={CREATOR} /><a className="btn go" href="#creator">Apply to join</a></div>
       </div></section>
-
-      <section className="sec inv lulu-home"><div className="wrap"><LuluPreview on={aiReady()} /></div></section>
 
       <section className="sec" id="join"><div className="wrap join"><div><h2>Tell us about you</h2><p className="lead">A real person on the Lumie team reads every one.</p></div><div><Forms campaigns={site.login ? [] : open.map(c => ({ id: c.id, venue: c.venue }))} /></div></div></section>
 
