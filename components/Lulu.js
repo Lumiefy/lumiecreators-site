@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { LuluMascot, LuluFace } from './LuluMascot.js';
 
 const HELLO = 'Hi, I’m Lulu, an AI campaign helper. What would you like to promote?';
 const START = ['A new menu', 'A venue opening', 'Quiet weeknights', 'An event'];
@@ -42,13 +43,13 @@ export default function Lulu({ gate, sample, onBrief, children }) {
 
   return (
     <section className="ai" id="lulu" aria-labelledby="ai-title">
-      <div><p className="k">AI helper for brands</p><h2 id="ai-title">Ask Lulu</h2><p className="lead">Tell Lulu what you want to promote. You’ll get a campaign idea, a written brief and creators who fit.</p></div>
+      <div><p className="k">AI helper for brands</p><div className="lulu-top"><h2 id="ai-title">Ask Lulu</h2><div className="pal"><LuluMascot /></div></div><p className="lead">Tell Lulu what you want to promote. You’ll get a campaign idea, a written brief and creators who fit.</p></div>
       {gate ? <div className="ai-in"><p>Ask Lulu is for approved brands.</p><a className="btn go" href={gate === 'login' ? '/login?as=brand' : '#access'}>{gate === 'login' ? 'Log in as a brand' : 'See your access'}</a></div> : (
         <div className="ai-in">
           <div className="talk" ref={log} role="log" tabIndex={0} aria-label="Chat with Lulu">
-            <p className="them">{HELLO}</p>
-            {chat.map((m, i) => <p key={i} className={i % 2 ? 'them' : 'you'}>{m.text}</p>)}
-            {busy && <p className="them wait">Lulu is thinking</p>}
+            <p className="them"><LuluFace />{HELLO}</p>
+            {chat.map((m, i) => <p key={i} className={i % 2 ? 'them' : 'you'}>{i % 2 ? <LuluFace /> : null}{m.text}</p>)}
+            {busy && <p className="them wait"><LuluFace />Lulu is thinking</p>}
           </div>
           {tips.length > 0 && <div className="tips">{tips.map(t => <button type="button" key={t} onClick={() => say(t)}>{t}</button>)}</div>}
           <form onSubmit={e => { e.preventDefault(); say(draft); }}>
