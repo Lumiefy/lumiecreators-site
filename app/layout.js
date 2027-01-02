@@ -4,6 +4,7 @@ import './globals.css';
 import Link from 'next/link';
 import { site } from '../lib/site.js';
 import { aiReady } from '../lib/lulu.js';
+import LuluBuddy from '../components/LuluBuddy.js';
 import { LogButton } from '../components/Me.js';
 
 const title = 'LumieCreators | Melbourne food and lifestyle creators';
@@ -21,6 +22,7 @@ export default function Layout({ children }) {
     <html lang="en-AU"><body>
       <header className={'inv' + (site.login ? ' has-log' : '')}><div className="wrap"><Link className="logo" href="/">LUMIECREATORS</Link><nav aria-label="Main"><a className="lulu" href={aiReady() ? '/creators#lulu' : '/#lulu'}>Ask Lulu</a><a href="/#brand">Brands</a><Link href="/creators">Creators</Link><Link href="/campaigns">Campaigns</Link></nav>{site.login && <LogButton />}</div></header>
       {children}
+      <LuluBuddy href={aiReady() ? '/creators#lulu' : '/#lulu'} />
       <footer><div className="wrap"><p>LumieCreators by Lumiefy, Melbourne</p><nav aria-label="Footer"><a href={'mailto:' + site.email}>{site.email}</a><a href={site.instagram}>Instagram</a><Link href="/privacy">Privacy</Link></nav></div></footer>
     </body></html>
   );
