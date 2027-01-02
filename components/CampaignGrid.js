@@ -3,7 +3,8 @@ import { useEffect, useRef } from 'react';
 
 const List = ({ items }) => <ul>{items.map(m => <li key={m}>{m}</li>)}</ul>;
 
-function Campaign({ c }) {
+// sheet: only the pop-up, without the card.
+export function Campaign({ c, sheet }) {
   const box = useRef(null);
   const show = () => { if (!box.current.open) box.current.showModal(); };
   // A link such as /campaigns#wee-nam-kee opens that campaign.
@@ -11,12 +12,7 @@ function Campaign({ c }) {
     const read = () => { if (location.hash === '#' + c.id) show(); };
     read(); addEventListener('hashchange', read); return () => removeEventListener('hashchange', read);
   }, [c.id]);
-  return (
-    <li>
-      <button type="button" className="card" onClick={show} aria-haspopup="dialog">
-        <span className="pic">{c.photo ? <img className="photo" src={`/campaigns/${c.photo}`} alt="" /> : c.logo && <img src={`/clients/${c.logo}.webp`} alt="" width="256" height="256" />}</span>
-        <span className="name">{c.venue}</span><span>{c.short}</span><span className="more">View details</span>
-      </button>
+  const popup = (
       <dialog ref={box} id={'d-' + c.id} className="inv sheet" aria-labelledby={'t-' + c.id} onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
         <div className="in">
           <div className="head">
@@ -30,6 +26,14 @@ function Campaign({ c }) {
           <p className="note">Your posts need to say the visit was gifted or hosted.</p>
         </div>
       </dialog>
+  );
+  return sheet ? popup : (
+    <li>
+      <button type="button" className="card" onClick={show} aria-haspopup="dialog">
+        <span className="pic">{c.photo ? <img className="photo" src={`/campaigns/${c.photo}`} alt="" /> : c.logo && <img src={`/clients/${c.logo}.webp`} alt="" width="256" height="256" />}</span>
+        <span className="name">{c.venue}</span><span>{c.short}</span><span className="more">View details</span>
+      </button>
+      {popup}
     </li>
   );
 }

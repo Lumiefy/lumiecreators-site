@@ -8,7 +8,7 @@ import { LIMITS } from '../lib/options.js';
 const HELLO = 'Hi, I’m Lulu, an AI helper. Want to find a campaign, plan your reel or write your application?';
 const START = ['Which campaign suits me?', 'Give me a reel idea', 'Help me apply', 'Explain a campaign'];
 
-// Ask Lulu for creators, on the Campaigns page. campaigns: [{ id, venue, short }].
+// Ask Lulu for creators, on the Ask Lulu page. campaigns: [{ id, venue }].
 export default function LuluCreator({ campaigns }) {
   const me = useMe();
   const [found, setFound] = useState([]);
@@ -18,8 +18,8 @@ export default function LuluCreator({ campaigns }) {
   // Forms.js listens for this.
   const use = () => dispatchEvent(new CustomEvent('lulu-application', { detail: draft }));
   return (
-    <section className="ai for-creators" id="lulu" aria-labelledby="ai-title">
-      <div><p className="k">AI helper for creators</p><div className="lulu-top"><h2 id="ai-title">Ask Lulu</h2><div className="pal"><LuluMascot /></div></div><p className="lead">Find a campaign that suits you, plan your reel and get help with your application.</p></div>
+    <section className="ai" id="lulu" aria-labelledby="ai-title">
+      <div><p className="k">AI helper for creators</p><div className="lulu-top"><h2 id="ai-title">Find your next collab</h2><div className="pal"><LuluMascot /></div></div><p className="lead">Find a campaign that suits you, plan your reel and get help with your application.</p></div>
       {me === undefined ? <div className="ai-in"><p>One moment.</p></div>
         : !me?.roles.includes('creator') ? <div className="ai-in"><p>Log in as a creator to chat. It’s free.</p><a className="btn go" href="/login?as=creator&for=lulu">Log in as a creator</a></div>
         : <LuluChat hello={HELLO} start={START} extra={{ as: 'creator' }} wrote={d => d.application ? 'Application I wrote:\n' + d.application : ''}

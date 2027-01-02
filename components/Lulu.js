@@ -12,8 +12,8 @@ export default function Lulu({ gate, sample, onBrief, children }) {
   const [plan, setPlan] = useState(null);
   return (
     <section className="ai" id="lulu" aria-labelledby="ai-title">
-      <div><p className="k">AI helper for brands</p><div className="lulu-top"><h2 id="ai-title">Ask Lulu</h2><div className="pal"><LuluMascot /></div></div><p className="lead">Tell Lulu what you want to promote. You’ll get a campaign idea, a written brief and creators who fit.</p></div>
-      {gate ? <div className="ai-in"><p>Ask Lulu is for approved brands.</p><a className="btn go" href={gate === 'login' ? '/login?as=brand' : '#access'}>{gate === 'login' ? 'Log in as a brand' : 'See your access'}</a></div> : (
+      <div><p className="k">AI helper for brands</p><div className="lulu-top"><h2 id="ai-title">Plan your campaign</h2><div className="pal"><LuluMascot /></div></div><p className="lead">Tell Lulu what you want to promote. You’ll get a campaign idea, a written brief and creators who fit.</p></div>
+      {gate ? <div className="ai-in"><p>Ask Lulu is for approved brands.</p><a className="btn go" href={gate === 'login' ? '/login?as=brand&for=lulu' : '#access'}>{gate === 'login' ? 'Log in as a brand' : 'See your access'}</a></div> : (
         <LuluChat hello={HELLO} start={START} wrote={d => d.brief ? 'Brief I sent:\n' + d.brief : ''} onAnswer={d => { if (d.brief) { setPlan(d); onBrief(d.brief); } }} onRestart={() => { setPlan(null); onBrief(''); }}
           note={`Lulu is AI and can be wrong. Our team confirms prices, dates and who’s free. You can send ${LIMITS.brand} messages a day.`} />
       )}
