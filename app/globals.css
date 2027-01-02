@@ -26,7 +26,7 @@ body:has(dialog[open]){overflow:hidden}.sheet{width:min(720px,calc(100vw - 24px)
 .tick{overflow:hidden;white-space:nowrap;padding:18px 0}.tick div{display:inline-block;animation:tk 36s linear infinite;font-size:clamp(24px,3.4vw,44px);font-weight:700;letter-spacing:-.045em;text-transform:uppercase;line-height:1}.tick span{margin-right:.9em}.tick span:nth-child(even){color:var(--bg);-webkit-text-stroke:2.6px var(--ink);paint-order:stroke fill}@keyframes tk{to{transform:translateX(-50%)}}
 .stat{border-top:1px solid var(--ink);padding-top:16px}.stat b{display:block;font-size:clamp(84px,15vw,210px);font-weight:700;letter-spacing:-.065em;line-height:.84;margin:14px 0 .2em -.04em}.stat h3{font-size:clamp(28px,3.4vw,44px)}
 .clients{margin-top:clamp(56px,8vw,120px)}.clients .lead{margin-top:20px}
-.two>div:has(>.steps){display:flex;flex-direction:column;align-items:flex-start}.two .steps{align-self:stretch}.two>div:has(>.steps)>.btn{margin-top:auto}
+
 .steps{list-style:none;margin:28px 0 30px}.steps li{border-top:1px solid var(--ink);padding:18px 0 24px}.steps p{margin-top:6px}
 .switch{display:flex;margin-bottom:28px}.switch button{flex:1}.switch button+button{border-left:0}.switch [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}.wide{grid-column:1/-1}label,legend{font-size:15px;font-weight:600}label span,legend span{font-weight:400;color:var(--soft)}
@@ -82,3 +82,10 @@ header nav a{white-space:nowrap}@media(max-width:500px){.has-log nav{justify-con
 .logos li{flex:none;margin-right:clamp(36px,5vw,72px)}.logos img{display:block;width:auto;height:clamp(84px,9vw,120px)}
 @keyframes lg{to{transform:translate3d(-50%,0,0)}}
 @media(prefers-reduced-motion:reduce){.logos ul{width:auto;flex-wrap:wrap;justify-content:center;gap:20px 0;padding-inline:16px;animation:none}.logos li[aria-hidden]{display:none}.logos li{margin-inline:18px}}
+
+/* For brands and For creators: two matching boxes, with the steps lined up */
+.sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto repeat(3,auto) auto;gap:0 clamp(16px,2vw,28px)}
+.side{display:grid;grid-row:span 5;grid-template-rows:subgrid;padding:clamp(24px,3.4vw,48px);border:1px solid var(--ink);background:var(--bg);color:var(--ink)}.side.dark{color-scheme:dark;--bg:#0c0c0c;--ink:#fffff6;--line:#454542;border-color:#0c0c0c}
+.side h2{font-size:clamp(34px,4.5vw,66px);white-space:nowrap}.side .steps{display:grid;grid-row:span 3;grid-template-rows:subgrid;margin:clamp(24px,2.6vw,38px) 0 0}.side .steps li{border-color:var(--line)}
+.side>.btn,.side>.row{justify-self:start;margin-top:10px}
+@media(max-width:820px){.sides{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:16px}.side,.side .steps{grid-row:auto;grid-template-rows:none}}

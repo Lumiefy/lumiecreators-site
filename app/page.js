@@ -58,9 +58,9 @@ export default function Home() {
         <Logos />
       </section>
 
-      <section className="sec inv"><div className="wrap two">
-        <div><h2>For brands</h2><Steps list={BRAND} /><a className="btn go" href="#brand">Find me creators</a></div>
-        <div><h2>For creators</h2><Steps list={CREATOR} /><div className="row"><a className="btn go" href="/campaigns">See open campaigns</a><a className="btn" href="#creator">Join</a></div></div>
+      <section className="sec inv"><div className="wrap sides">
+        <div className="side dark"><h2>For brands</h2><Steps list={BRAND} /><a className="btn go" href="#brand">Find me creators</a></div>
+        <div className="side"><h2>For creators</h2><Steps list={CREATOR} /><div className="row"><a className="btn go" href="/campaigns">See open campaigns</a><a className="btn" href="#creator">Join</a></div></div>
       </div></section>
 
       <section className="sec" id="join"><div className="wrap join"><div><h2>Tell us about you</h2><p className="lead">A real person on the LumieCreators team reads every one.</p></div><div><Forms campaigns={site.login ? [] : open.map(c => ({ id: c.id, venue: c.venue }))} /></div></div></section>
