@@ -1,4 +1,6 @@
 import Forms from '../components/Forms.js';
+import LuluPreview from '../components/LuluPreview.js';
+import { aiReady } from '../lib/lulu.js';
 import Reels from '../components/Reels.js';
 import { reels } from '../lib/reels.js';
 import { site } from '../lib/site.js';
@@ -57,6 +59,8 @@ export default function Home() {
         <div><h2>For brands</h2><Steps list={BRAND} /><a className="btn go" href="#brand">Find me creators</a></div>
         <div><h2>For creators</h2><Steps list={CREATOR} /><a className="btn go" href="#creator">Apply to join</a></div>
       </div></section>
+
+      <section className="sec inv lulu-home"><div className="wrap"><LuluPreview on={aiReady()} /></div></section>
 
       <section className="sec" id="join"><div className="wrap join"><div><h2>Tell us about you</h2><p className="lead">A real person on the Lumie team reads every one.</p></div><div><Forms campaigns={site.login ? [] : open.map(c => ({ id: c.id, venue: c.venue }))} /></div></div></section>
 

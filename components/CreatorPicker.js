@@ -3,6 +3,7 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import Forms from './Forms.js';
 import Gate from './Gate.js';
 import Lulu from './Lulu.js';
+import LuluPreview from './LuluPreview.js';
 
 const Pic = ({ c }) => c.sample ? <span className="k">Photo</span> : c.photo ? <img className="photo" src={c.photo} alt="" /> : <span className="initial">{c.name[0]}</span>;
 
@@ -77,6 +78,7 @@ export default function CreatorPicker({ creators, total, gate, ai }) {
       <section className="sec inv camps"><div className="wrap">
         <h1>{creators.length ? <>Choose your<br />creators</> : 'Creators'}</h1>
         <p className="lead">{sample ? 'Real profiles are coming soon. These examples show how they’ll look. Tell us what you need below and we’ll hand-pick creators for you.' : creators.length ? 'Brands, pick the creators you like and tell us about your campaign. We’ll check they’re free and get back to you.' : 'Profiles are on their way. Tell us what you need below and we’ll hand-pick creators for you.'}</p>
+        {!ai && <LuluPreview />}
         {ai && creators.length > 0 && <Lulu gate={gate} sample={sample} onBrief={setBrief}>{m => {
           const c = creators.find(x => x.id === m.id);
           return c && <li key={m.id}><span className="face"><Pic c={c} /></span><div><b>{sample ? c.short : c.name}</b><span className="k">{c.suburb}</span><p>{m.why}</p></div>
