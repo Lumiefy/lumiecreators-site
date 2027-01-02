@@ -22,7 +22,7 @@ export default function Layout({ children }) {
     <html lang="en-AU"><body>
       <header className={'inv' + (site.login ? ' has-log' : '')}><div className="wrap"><Link className="logo" href="/">LUMIECREATORS</Link><nav aria-label="Main"><a className="lulu" href={aiReady() ? '/creators#lulu' : '/#lulu'}>Ask Lulu</a><a href="/#brand">Brands</a><Link href="/creators">Creators</Link><Link href="/campaigns">Campaigns</Link></nav>{site.login && <LogButton />}</div></header>
       {children}
-      <LuluBuddy href={aiReady() ? '/creators#lulu' : '/#lulu'} />
+      <LuluBuddy on={aiReady()} href={aiReady() ? '/creators#lulu' : '/#lulu'} />
       <footer><div className="wrap"><p>LumieCreators by Lumiefy, Melbourne</p><nav aria-label="Footer"><a href={'mailto:' + site.email}>{site.email}</a><a href={site.instagram}>Instagram</a><Link href="/privacy">Privacy</Link></nav></div></footer>
     </body></html>
   );
