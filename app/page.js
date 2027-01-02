@@ -4,7 +4,7 @@ import { aiReady } from '../lib/lumie.js';
 import Reels from '../components/Reels.js';
 import { reels } from '../lib/reels.js';
 import { site } from '../lib/site.js';
-import { clients } from '../lib/clients.js';
+import Logos from '../components/Logos.js';
 import { openCampaigns } from '../lib/campaigns.js';
 
 // Check once an hour so closed campaigns come off the form.
@@ -54,8 +54,8 @@ export default function Home() {
         <div className="stat"><p className="k">In 2026 Lumiefy teamed up with</p><b>2,600</b><h3>CREATORS</h3></div>
         <div className="stat"><p className="k">And worked with</p><b>60+</b><h3>BRANDS</h3></div>
       </div>
-        <div className="wrap clients"><h2>Brands we’ve worked with</h2><p className="lead">Some of the restaurants, cafes, food brands and events on Lumiefy’s client list.</p>
-          <ul>{clients.map(c => <li key={c.name}>{c.logo ? <img src={`/clients/${c.logo}.webp`} alt={c.name} className={c.bright ? "bright" : undefined} width="256" height="256" loading="lazy" /> : <span>{c.name}</span>}</li>)}</ul></div>
+        <div className="wrap clients"><h2>Brands we’ve worked with</h2><p className="lead">Some of the restaurants, cafes, food brands and events on Lumiefy’s client list.</p></div>
+        <Logos />
       </section>
 
       <section className="sec inv"><div className="wrap two">

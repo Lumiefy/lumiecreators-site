@@ -25,7 +25,7 @@ body:has(dialog[open]){overflow:hidden}.sheet{width:min(720px,calc(100vw - 24px)
 .reels+.ig{margin-top:8px}.ig{container-type:inline-size;background:var(--up2)}.ig iframe{display:block;width:100%;height:calc(160px + 66.67cqw);border:0}.ig+.lead{margin-top:20px}
 .tick{overflow:hidden;white-space:nowrap;padding:18px 0}.tick div{display:inline-block;animation:tk 36s linear infinite;font-size:clamp(24px,3.4vw,44px);font-weight:700;letter-spacing:-.045em;text-transform:uppercase;line-height:1}.tick span{margin-right:.9em}.tick span:nth-child(even){color:var(--bg);-webkit-text-stroke:2.6px var(--ink);paint-order:stroke fill}@keyframes tk{to{transform:translateX(-50%)}}
 .stat{border-top:1px solid var(--ink);padding-top:16px}.stat b{display:block;font-size:clamp(84px,15vw,210px);font-weight:700;letter-spacing:-.065em;line-height:.84;margin:14px 0 .2em -.04em}.stat h3{font-size:clamp(28px,3.4vw,44px)}
-.clients{margin-top:clamp(56px,8vw,120px)}.clients .lead{margin-top:20px}.clients ul{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(74px,10vw,116px),1fr));gap:clamp(12px,1.8vw,24px)}.clients li{aspect-ratio:1}.clients img{display:block;width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 1px var(--line);filter:grayscale(1);transition:filter .2s}.clients .bright{filter:grayscale(1) brightness(2.6)}.clients li:hover img{filter:none}.clients span{display:grid;place-items:center;height:100%;padding:8px;border:1px solid var(--line);border-radius:50%;text-align:center;font-weight:600;font-size:clamp(13px,1.5vw,18px);letter-spacing:-.03em;line-height:1.05}
+.clients{margin-top:clamp(56px,8vw,120px)}.clients .lead{margin-top:20px}
 .two>div:has(>.steps){display:flex;flex-direction:column;align-items:flex-start}.two .steps{align-self:stretch}.two>div:has(>.steps)>.btn{margin-top:auto}
 .steps{list-style:none;margin:28px 0 30px}.steps li{border-top:1px solid var(--ink);padding:18px 0 24px}.steps p{margin-top:6px}
 .switch{display:flex;margin-bottom:28px}.switch button{flex:1}.switch button+button{border-left:0}.switch [aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -75,3 +75,10 @@ header nav a{white-space:nowrap}@media(max-width:500px){.has-log nav{justify-con
 @keyframes b-spin{to{transform:rotate(1turn)}}@keyframes b-dot{50%{opacity:.3;transform:translateY(-3px)}}@keyframes b-in{from{opacity:0;transform:translateY(8px)}}
 @media(max-width:500px){.bot{margin-inline:-8px;border-radius:20px}.bot-bar{padding-inline:14px}.bot .talk{padding-inline:14px}.bot .tips{padding-inline:14px}.bot form{margin:12px 10px 10px}}
 @media(prefers-reduced-motion:reduce){.orb::before,.bot .talk p,.bot .wait i,.bot-bar p .on::before{animation:none}}
+
+/* Client logos, scrolling without end */
+.logos{overflow:hidden;padding-block:clamp(16px,2vw,26px)}.clients+.logos{margin-top:clamp(30px,4vw,52px)}
+.logos ul{display:flex;width:max-content;margin:0;padding:0;list-style:none;animation:lg 64s linear infinite}.logos.back ul{animation-duration:46s;animation-direction:reverse}.logos:hover ul{animation-play-state:paused}
+.logos li{flex:none;margin-right:clamp(36px,5vw,72px)}.logos img{display:block;width:auto;height:clamp(84px,9vw,120px)}
+@keyframes lg{to{transform:translate3d(-50%,0,0)}}
+@media(prefers-reduced-motion:reduce){.logos ul{width:auto;flex-wrap:wrap;justify-content:center;gap:20px 0;padding-inline:16px;animation:none}.logos li[aria-hidden]{display:none}.logos li{margin-inline:18px}}
