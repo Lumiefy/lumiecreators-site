@@ -8,7 +8,7 @@ const READY = ['Psst! Click me', 'Need a campaign idea?', 'Not sure who to pick?
 const QUIET = 'lulu-quiet';
 
 // Lulu in the corner of the page. Every so often she jumps and asks to be clicked.
-// She steps aside when her own section or a form is on screen.
+// She steps aside for her own section, forms and the footer.
 export default function LuluBuddy({ href, on }) {
   const path = usePathname();
   const [show, setShow] = useState(false);
@@ -21,10 +21,13 @@ export default function LuluBuddy({ href, on }) {
   useEffect(() => {
     setShow(false);
     if (path === '/login' || path === '/creators') return;
-    const busy = new Set(), things = document.querySelectorAll('#lulu, #join, .hero, footer');
-    const watch = new IntersectionObserver(list => { for (const x of list) x.isIntersecting ? busy.add(x.target) : busy.delete(x.target); setShow(!busy.size); });
-    things.forEach(x => watch.observe(x));
-    return () => watch.disconnect();
+    // Each one only counts while it's in the part of the screen named by the margin (top right bottom left).
+    const busy = new Set(), watches = [['#lulu', '-30% 0px -30% 0px'], ['form', '-50% 0px 0px 0px'], ['footer', '0px']].map(([what, rootMargin]) => {
+      const w = new IntersectionObserver(list => { for (const x of list) x.isIntersecting ? busy.add(x.target) : busy.delete(x.target); setShow(!busy.size); }, { rootMargin });
+      document.querySelectorAll(what).forEach(x => w.observe(x));
+      return w;
+    });
+    return () => watches.forEach(w => w.disconnect());
   }, [path]);
   useEffect(() => {
     setLine('');
