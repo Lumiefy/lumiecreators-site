@@ -11,7 +11,7 @@ export const runtime = 'nodejs';
 export const maxDuration = 60;
 const TURNS = 31;
 
-// Approved brands, and logged-in creators who've said they're 18 or over.
+// Approved brands, and logged-in creators.
 export async function POST(request) {
   const { body, refused } = await readForm(request);
   if (refused) return refused;
@@ -20,7 +20,6 @@ export async function POST(request) {
   let list;
   if (kind === 'creator') {
     if (!me?.roles.includes('creator')) return reply(401, { error: 'Please log in as a creator to chat with Lulu.' });
-    if (body.adult !== true) return reply(403, { error: 'Ask Lulu is for people aged 18 or over.' });
   } else {
     const seen = await visibleCreators(me, site.preview);
     if (seen.gate || !me) return reply(401, { error: 'Ask Lulu is for approved brands. Log in and ask for access first.' });
