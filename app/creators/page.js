@@ -1,5 +1,6 @@
 import CreatorPicker from '../../components/CreatorPicker.js';
 import { visibleCreators, addPhotos } from '../../lib/people.js';
+import { aiReady } from '../../lib/match.js';
 import { readSession } from '../../lib/session.js';
 import { site } from '../../lib/site.js';
 
@@ -11,5 +12,5 @@ export const dynamic = 'force-dynamic';
 export default async function Creators() {
   // Only an approved brand's browser ever receives the full list.
   const { list, total, gate } = await visibleCreators(site.login ? await readSession() : null, site.preview);
-  return <main><CreatorPicker creators={await addPhotos(list)} total={total} gate={gate} /></main>;
+  return <main><CreatorPicker creators={await addPhotos(list)} total={total} gate={gate} ai={aiReady()} /></main>;
 }

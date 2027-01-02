@@ -12,7 +12,7 @@ const Field = ({ id, label, error, optional, wide, children }) => (
   </div>
 );
 
-export default function Forms({ campaigns = [], only, locked, picked = [], onDrop, onSent }) {
+export default function Forms({ campaigns = [], only, message, locked, picked = [], onDrop, onSent }) {
   const [campaign, setCampaign] = useState('');
   const [kind, setKind] = useState(only ?? 'brand');
   const [errors, setErrors] = useState({});
@@ -104,7 +104,7 @@ export default function Forms({ campaigns = [], only, locked, picked = [], onDro
             {ticks('styles', 'Your style', STYLES, true)}
             {input('rate', 'Your usual rate for a reel', { optional: true, wide: true, hint: 'For example $350' })}
           </>}
-          <Field id="message" label={kind === 'brand' ? 'What are you promoting?' : campaign ? 'When could you visit, and what would you make?' : 'What would you love to make?'} optional wide><textarea {...p('message')} maxLength={2000} rows={4} /></Field>
+          <Field id="message" label={kind === 'brand' ? 'What are you promoting?' : campaign ? 'When could you visit, and what would you make?' : 'What would you love to make?'} optional wide><textarea {...p('message')} maxLength={2000} rows={4} defaultValue={kind === 'brand' ? message : undefined} /></Field>
           <div className="trap" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
           {kind === 'creator' && agree('is_adult', 'I’m 18 or over.')}
           {kind === 'creator' && agree('public_profile', <>Show my profile on the public Creators page so brands can pick me. This can include my name, photo, suburb, Instagram or TikTok, follower count and work. (optional)</>)}

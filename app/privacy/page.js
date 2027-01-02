@@ -15,6 +15,8 @@ export default function Privacy() {
       <p>We use your details to reply to you, match brands with creators and arrange collabs. We don’t sell your information.</p>
       <h2>Who sees it</h2>
       <p>The Lumie team can see your details. When there’s a possible match, we may share a creator’s name, social accounts, style and rate with the brand, or a brand’s campaign details with the creator. We don’t pass on your email or phone number until you’ve agreed to the introduction. If you’re a creator and you agree to it, we show your profile on our public Creators page. That can include your name, photo, suburb, social accounts, follower count and work. Ask us at any time and we’ll take it down.</p>
+      <h2>AI matching</h2>
+      <p>When a brand uses AI matching, we send what it typed and creators’ profile details, such as suburb, style, follower count and past brands, to Anthropic, which runs the AI. We don’t send creators’ names, photos, usernames or contact details. The AI only makes suggestions. The brand and our team decide.</p>
       <h2>Where it’s kept</h2>
       <p>Sign-ups and logins are stored with Supabase, and this website runs on Vercel. These companies may handle information outside Australia, including in the United States. Our home page also shows videos from Instagram. When they load, Instagram’s owner, Meta, can receive details such as your IP address and may use cookies, as its own privacy policy explains.</p>
       <h2>How long we keep it</h2>

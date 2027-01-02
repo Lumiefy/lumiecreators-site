@@ -2,6 +2,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import Forms from './Forms.js';
 import Gate from './Gate.js';
+import Match from './Match.js';
 
 const Pic = ({ c }) => c.sample ? <span className="k">Photo</span> : c.photo ? <img className="photo" src={c.photo} alt="" /> : <span className="initial">{c.name[0]}</span>;
 
@@ -20,7 +21,7 @@ function Creator({ c, on, toggle }) {
         <span className="name">{c.name}</span><span>{c.short}</span><span className="more">View profile</span>
       </button>
       {!c.sample && <button type="button" className={'pick' + (on ? ' go' : '')} aria-pressed={on} aria-label={`Pick ${c.name}`} onClick={() => toggle(c.id)}>{on ? 'Picked' : 'Pick'}</button>}
-      <dialog ref={box} className="inv sheet" aria-labelledby={'t-' + c.id} onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
+      <dialog ref={box} id={'p-' + c.id} className="inv sheet" aria-labelledby={'t-' + c.id} onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
         <div className="in">
           <div className="head">
             <span className="face"><Pic c={c} /></span>
@@ -51,8 +52,9 @@ const matches = (c, search) => { const all = plain([c.name, c.suburb, c.short, c
 const SIZES = [['Under 5,000', 0, 5000], ['5,000 to 20,000', 5000, 20000], ['20,000 or more', 20000, Infinity]];
 const Choose = ({ id, label, value, set, list }) => <div><label htmlFor={id}>{label}</label><select id={id} value={value} onChange={e => set(e.target.value)}><option value="">Any</option>{list.map(x => <option key={x}>{x}</option>)}</select></div>;
 
-export default function CreatorPicker({ creators, total, gate }) {
+export default function CreatorPicker({ creators, total, gate, ai }) {
   const [picks, setPicks] = useState([]);
+  const [brief, setBrief] = useState('');
   const [cover, setCover] = useState('');
   const [search, setSearch] = useState('');
   const [style, setStyle] = useState('');
@@ -60,6 +62,8 @@ export default function CreatorPicker({ creators, total, gate }) {
   const [size, setSize] = useState('');
   const clear = () => { setSearch(''); setCover(''); setStyle(''); setSuburb(''); setSize(''); };
   const toggle = id => setPicks(p => p.includes(id) ? p.filter(x => x !== id) : [...p, id]);
+  // Clears the filters first, in case they're hiding that creator.
+  const open = id => { clear(); setTimeout(() => { const d = document.getElementById('p-' + id); if (d && !d.open) d.showModal(); }, 50); };
   const covers = [...new Set(creators.flatMap(c => c.covers))];
   const sample = creators[0]?.sample;
   const styles = [...new Set(creators.flatMap(c => c.styles ?? []))].sort();
@@ -73,6 +77,11 @@ export default function CreatorPicker({ creators, total, gate }) {
       <section className="sec inv camps"><div className="wrap">
         <h1>{creators.length ? <>Choose your<br />creators</> : 'Creators'}</h1>
         <p className="lead">{sample ? 'Real profiles are coming soon. These examples show how they’ll look. Tell us what you need below and we’ll hand-pick creators for you.' : creators.length ? 'Brands, pick the creators you like and tell us about your campaign. We’ll check they’re free and get back to you.' : 'Profiles are on their way. Tell us what you need below and we’ll hand-pick creators for you.'}</p>
+        {ai && creators.length > 0 && <Match gate={gate} sample={sample} onBrief={setBrief}>{m => {
+          const c = creators.find(x => x.id === m.id);
+          return c && <li key={m.id}><span className="face"><Pic c={c} /></span><div><b>{sample ? c.short : c.name}</b><span className="k">{c.suburb}</span><p>{m.why}</p></div>
+            <div className="row"><button type="button" aria-label={`View ${c.name}`} onClick={() => open(c.id)}>View profile</button>{!c.sample && <button type="button" className={'pick' + (picks.includes(c.id) ? ' go' : '')} aria-pressed={picks.includes(c.id)} aria-label={`Pick ${c.name}`} onClick={() => toggle(c.id)}>{picks.includes(c.id) ? 'Picked' : 'Pick'}</button>}</div></li>;
+        }}</Match>}
         {!gate && creators.length > 0 && <div className="find" role="search"><div><label htmlFor="find">Search creators</label><input id="find" type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Try desserts, events or a suburb" autoComplete="off" maxLength={80} /></div>
           {styles.length > 1 && <Choose id="style" label="Style" value={style} set={setStyle} list={styles} />}
           {suburbs.length > 1 && <Choose id="area" label="Suburb" value={suburb} set={setSuburb} list={suburbs} />}
@@ -86,7 +95,7 @@ export default function CreatorPicker({ creators, total, gate }) {
         <p className="lead join-us">Are you a creator? <a href="/#creator">Apply to join</a></p>
         {picked.length > 0 && <div className="bar" role="status"><span>{picked.length} picked</span><a className="btn go" href="#join">Next</a></div>}
       </div></section>
-      <section className="sec" id="join"><div className="wrap join"><div><h2>Your campaign</h2><p className="lead">A real person on the Lumie team reads every one.</p></div><div><Forms only="brand" picked={picked} onDrop={toggle} onSent={() => setPicks([])} /></div></div></section>
+      <section className="sec" id="join"><div className="wrap join"><div><h2>Your campaign</h2><p className="lead">A real person on the Lumie team reads every one.</p></div><div><Forms key={brief} only="brand" message={brief} picked={picked} onDrop={toggle} onSent={() => setPicks([])} /></div></div></section>
     </>
   );
 }
