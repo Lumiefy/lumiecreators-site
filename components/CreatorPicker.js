@@ -47,24 +47,40 @@ function Creator({ c, on, toggle }) {
 const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const matches = (c, search) => { const all = plain([c.name, c.suburb, c.short, c.handle, c.sample ? '' : c.about, ...c.covers, ...(c.styles ?? []), ...(c.brands ?? [])].filter(Boolean).join(' ')); return plain(search).split(/[\s,@]+/).every(w => all.includes(w)); };
 
+const SIZES = [['Under 5,000', 0, 5000], ['5,000 to 20,000', 5000, 20000], ['20,000 or more', 20000, Infinity]];
+const Choose = ({ id, label, value, set, list }) => <div><label htmlFor={id}>{label}</label><select id={id} value={value} onChange={e => set(e.target.value)}><option value="">Any</option>{list.map(x => <option key={x}>{x}</option>)}</select></div>;
+
 export default function CreatorPicker({ creators }) {
   const [picks, setPicks] = useState([]);
   const [cover, setCover] = useState('');
   const [search, setSearch] = useState('');
+  const [style, setStyle] = useState('');
+  const [suburb, setSuburb] = useState('');
+  const [size, setSize] = useState('');
+  const clear = () => { setSearch(''); setCover(''); setStyle(''); setSuburb(''); setSize(''); };
   const toggle = id => setPicks(p => p.includes(id) ? p.filter(x => x !== id) : [...p, id]);
   const covers = [...new Set(creators.flatMap(c => c.covers))];
   const sample = creators[0]?.sample;
-  const shown = creators.filter(c => (!cover || c.covers.includes(cover)) && matches(c, search));
+  const styles = [...new Set(creators.flatMap(c => c.styles ?? []))].sort();
+  const suburbs = [...new Set(creators.map(c => c.suburb))].sort();
+  const range = SIZES.find(([name]) => name === size);
+  const filtered = search.trim() || cover || style || suburb || size;
+  const shown = creators.filter(c => (!cover || c.covers.includes(cover)) && (!style || c.styles?.includes(style)) && (!suburb || c.suburb === suburb) && (!range || (c.followers >= range[1] && c.followers < range[2])) && matches(c, search));
   const picked = creators.filter(c => picks.includes(c.id));
   return (
     <>
       <section className="sec inv camps"><div className="wrap">
         <h1>{creators.length ? <>Choose your<br />creators</> : 'Creators'}</h1>
         <p className="lead">{sample ? 'Real profiles are coming soon. These examples show how they’ll look. Tell us what you need below and we’ll hand-pick creators for you.' : creators.length ? 'Brands, pick the creators you like and tell us about your campaign. We’ll check they’re free and get back to you.' : 'Profiles are on their way. Tell us what you need below and we’ll hand-pick creators for you.'}</p>
-        {creators.length > 0 && <div className="find" role="search"><label htmlFor="find">Search creators</label><input id="find" type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Try desserts, events or a suburb" autoComplete="off" maxLength={80} /></div>}
+        {creators.length > 0 && <div className="find" role="search"><div><label htmlFor="find">Search creators</label><input id="find" type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Try desserts, events or a suburb" autoComplete="off" maxLength={80} /></div>
+          {styles.length > 1 && <Choose id="style" label="Style" value={style} set={setStyle} list={styles} />}
+          {suburbs.length > 1 && <Choose id="area" label="Suburb" value={suburb} set={setSuburb} list={suburbs} />}
+          {creators.some(c => c.followers) && <Choose id="size" label="Followers" value={size} set={setSize} list={SIZES.map(x => x[0])} />}
+        </div>}
         {covers.length > 1 && <div className="row filter" role="group" aria-label="Show creators who cover">{['', ...covers].map(x => <button type="button" key={x} className={cover === x ? 'go' : ''} aria-pressed={cover === x} onClick={() => setCover(x)}>{x || 'All'}</button>)}</div>}
+        {creators.length > 0 && <div className="count"><p role="status">{shown.length} {sample ? 'example' : 'creator'}{shown.length === 1 ? '' : 's'}</p>{filtered && <button type="button" onClick={clear}>Clear filters</button>}</div>}
         {shown.length > 0 && <ul className="cards">{shown.map(c => <Creator key={c.id} c={c} on={picks.includes(c.id)} toggle={toggle} />)}</ul>}
-        <div role="status">{creators.length > 0 && !shown.length && <div className="none"><p className="lead">No creators match that yet. Try another word, or tell us who you need below.</p><button type="button" onClick={() => { setSearch(''); setCover(''); }}>Show all creators</button></div>}</div>
+        {creators.length > 0 && !shown.length && <div className="none"><p className="lead">No creators match that yet. Try fewer filters, or tell us who you need below.</p></div>}
         <p className="lead join-us">Are you a creator? <a href="/#creator">Apply to join</a></p>
         {picked.length > 0 && <div className="bar" role="status"><span>{picked.length} picked</span><a className="btn go" href="#join">Next</a></div>}
       </div></section>
