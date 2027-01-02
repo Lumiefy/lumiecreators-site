@@ -2,7 +2,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import Forms from './Forms.js';
 import Gate from './Gate.js';
-import Match from './Match.js';
+import Lulu from './Lulu.js';
 
 const Pic = ({ c }) => c.sample ? <span className="k">Photo</span> : c.photo ? <img className="photo" src={c.photo} alt="" /> : <span className="initial">{c.name[0]}</span>;
 
@@ -77,11 +77,11 @@ export default function CreatorPicker({ creators, total, gate, ai }) {
       <section className="sec inv camps"><div className="wrap">
         <h1>{creators.length ? <>Choose your<br />creators</> : 'Creators'}</h1>
         <p className="lead">{sample ? 'Real profiles are coming soon. These examples show how they’ll look. Tell us what you need below and we’ll hand-pick creators for you.' : creators.length ? 'Brands, pick the creators you like and tell us about your campaign. We’ll check they’re free and get back to you.' : 'Profiles are on their way. Tell us what you need below and we’ll hand-pick creators for you.'}</p>
-        {ai && creators.length > 0 && <Match gate={gate} sample={sample} onBrief={setBrief}>{m => {
+        {ai && creators.length > 0 && <Lulu gate={gate} sample={sample} onBrief={setBrief}>{m => {
           const c = creators.find(x => x.id === m.id);
           return c && <li key={m.id}><span className="face"><Pic c={c} /></span><div><b>{sample ? c.short : c.name}</b><span className="k">{c.suburb}</span><p>{m.why}</p></div>
             <div className="row"><button type="button" aria-label={`View ${c.name}`} onClick={() => open(c.id)}>View profile</button>{!c.sample && <button type="button" className={'pick' + (picks.includes(c.id) ? ' go' : '')} aria-pressed={picks.includes(c.id)} aria-label={`Pick ${c.name}`} onClick={() => toggle(c.id)}>{picks.includes(c.id) ? 'Picked' : 'Pick'}</button>}</div></li>;
-        }}</Match>}
+        }}</Lulu>}
         {!gate && creators.length > 0 && <div className="find" role="search"><div><label htmlFor="find">Search creators</label><input id="find" type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Try desserts, events or a suburb" autoComplete="off" maxLength={80} /></div>
           {styles.length > 1 && <Choose id="style" label="Style" value={style} set={setStyle} list={styles} />}
           {suburbs.length > 1 && <Choose id="area" label="Suburb" value={suburb} set={setSuburb} list={suburbs} />}
