@@ -1,0 +1,64 @@
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import Forms from './Forms.js';
+
+const Pic = ({ c }) => c.photo ? <img className="photo" src={`/creators/${c.photo}`} alt="" /> : <span className="initial">{c.name[0]}</span>;
+
+function Creator({ c, on, toggle }) {
+  const box = useRef(null);
+  const show = () => { if (!box.current.open) box.current.showModal(); };
+  // A link such as /creators#mia opens that profile.
+  useEffect(() => {
+    const read = () => { if (location.hash === '#' + c.id) show(); };
+    read(); addEventListener('hashchange', read); return () => removeEventListener('hashchange', read);
+  }, [c.id]);
+  return (
+    <li>
+      <button type="button" className="card" onClick={show} aria-haspopup="dialog">
+        <span className="pic tall"><Pic c={c} /></span>
+        <span className="name">{c.name}</span><span>{c.short}</span><span className="more">View profile</span>
+      </button>
+      <button type="button" className={'pick' + (on ? ' go' : '')} aria-pressed={on} aria-label={`Pick ${c.name}`} onClick={() => toggle(c.id)}>{on ? 'Picked' : 'Pick'}</button>
+      <dialog ref={box} className="inv sheet" aria-labelledby={'t-' + c.id} onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
+        <div className="in">
+          <div className="head">
+            <span className="face"><Pic c={c} /></span>
+            <div><h2 id={'t-' + c.id}>{c.name}</h2><p className="k">{c.suburb}</p></div>
+            <button type="button" className="x" onClick={() => box.current.close()}>Close</button>
+          </div>
+          <p className="lead">{c.about}</p>
+          <dl>
+            <dt>Covers</dt><dd>{c.covers.join(', ')}</dd>
+            {c.styles?.length > 0 && <><dt>Style</dt><dd>{c.styles.join(', ')}</dd></>}
+            {c.followers && <><dt>Followers</dt><dd>{c.followers.toLocaleString('en-AU')}</dd></>}
+            {c.handle && <><dt>Instagram</dt><dd><a href={`https://www.instagram.com/${c.handle}/`} target="_blank" rel="noreferrer">@{c.handle}</a></dd></>}
+            {c.work?.length > 0 && <><dt>Work</dt><dd><ul>{c.work.map(w => <li key={w.url}><a href={w.url} target="_blank" rel="noreferrer">{w.label}</a></li>)}</ul></dd></>}
+            {c.brands?.length > 0 && <><dt>Brands</dt><dd>{c.brands.join(', ')}</dd></>}
+          </dl>
+          <button type="button" className={on ? '' : 'go'} onClick={() => { toggle(c.id); box.current.close(); }}>{on ? `Remove ${c.name}` : `Pick ${c.name}`}</button>
+        </div>
+      </dialog>
+    </li>
+  );
+}
+
+export default function CreatorPicker({ creators }) {
+  const [picks, setPicks] = useState([]);
+  const [cover, setCover] = useState('');
+  const toggle = id => setPicks(p => p.includes(id) ? p.filter(x => x !== id) : [...p, id]);
+  const covers = [...new Set(creators.flatMap(c => c.covers))];
+  const picked = creators.filter(c => picks.includes(c.id));
+  return (
+    <>
+      <section className="sec inv camps"><div className="wrap">
+        <h1>{creators.length ? <>Choose your<br />creators</> : 'Creators'}</h1>
+        <p className="lead">{creators.length ? 'Brands, pick the creators you like and tell us about your campaign. We’ll check they’re free and get back to you.' : 'Profiles are on their way. Tell us what you need below and we’ll hand-pick creators for you.'}</p>
+        {covers.length > 1 && <div className="row filter" role="group" aria-label="Show creators who cover">{['', ...covers].map(x => <button type="button" key={x} className={cover === x ? 'go' : ''} aria-pressed={cover === x} onClick={() => setCover(x)}>{x || 'All'}</button>)}</div>}
+        {creators.length > 0 && <ul className="cards">{creators.filter(c => !cover || c.covers.includes(cover)).map(c => <Creator key={c.id} c={c} on={picks.includes(c.id)} toggle={toggle} />)}</ul>}
+        <p className="lead join-us">Are you a creator? <a href="/#creator">Apply to join</a></p>
+        {picked.length > 0 && <div className="bar" role="status"><span>{picked.length} picked</span><a className="btn go" href="#join">Next</a></div>}
+      </div></section>
+      <section className="sec" id="join"><div className="wrap join"><div><h2>Your campaign</h2><p className="lead">A real person on the Lumie team reads every one.</p></div><div><Forms only="brand" picked={picked} onDrop={toggle} onSent={() => setPicks([])} /></div></div></section>
+    </>
+  );
+}

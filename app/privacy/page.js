@@ -14,7 +14,7 @@ export default function Privacy() {
       <h2>Why we use it</h2>
       <p>We use your details to reply to you, match brands with creators and arrange collabs. We don’t sell your information.</p>
       <h2>Who sees it</h2>
-      <p>The Lumie team can see your details. When there’s a possible match, we may share a creator’s name, social accounts, style and rate with the brand, or a brand’s campaign details with the creator. We don’t pass on your email or phone number until you’ve agreed to the introduction.</p>
+      <p>The Lumie team can see your details. When there’s a possible match, we may share a creator’s name, social accounts, style and rate with the brand, or a brand’s campaign details with the creator. We don’t pass on your email or phone number until you’ve agreed to the introduction. If you’re a creator and you agree to it, we show your profile on our public Creators page. That can include your name, photo, suburb, social accounts, follower count and work. Ask us at any time and we’ll take it down.</p>
       <h2>Where it’s kept</h2>
       <p>Sign-ups are stored with Supabase, and this website runs on Vercel. These companies may handle information outside Australia, including in the United States. Our home page also shows videos from Instagram. When they load, Instagram’s owner, Meta, can receive details such as your IP address and may use cookies, as its own privacy policy explains.</p>
       <h2>How long we keep it</h2>

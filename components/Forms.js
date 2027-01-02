@@ -11,7 +11,7 @@ const Field = ({ id, label, error, optional, wide, children }) => (
   </div>
 );
 
-export default function Forms({ campaigns = [], only }) {
+export default function Forms({ campaigns = [], only, picked = [], onDrop, onSent }) {
   const [campaign, setCampaign] = useState('');
   const [kind, setKind] = useState(only ?? 'brand');
   const [errors, setErrors] = useState({});
@@ -37,11 +37,12 @@ export default function Forms({ campaigns = [], only }) {
     const form = e.currentTarget, f = new FormData(form);
     const body = { ...Object.fromEntries(f), kind, consent: f.has('consent') };
     if (kind === 'creator') Object.assign(body, { categories: f.getAll('categories'), styles: f.getAll('styles'), is_adult: f.has('is_adult') });
+    if (picked.length) body.creators = picked.map(c => c.id);
     setState('sending'); setProblem('');
     try {
       const r = await fetch('/api/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       const d = await r.json().catch(() => ({}));
-      if (r.ok) { setErrors({}); setState('done'); return; }
+      if (r.ok) { setErrors({}); setState('done'); onSent?.(); return; }
       setErrors(d.errors ?? {}); setProblem(d.error ?? 'Something went wrong. Please try again.');
       const first = Object.keys(d.errors ?? {})[0];
       if (first) form.querySelector(`[name="${first}"]`)?.focus();
@@ -75,6 +76,7 @@ export default function Forms({ campaigns = [], only }) {
       ) : (
         <form key={kind} onSubmit={send} noValidate>
           {kind === 'creator' && campaigns.length > 0 && <Field id="campaign" label="Which campaign?" wide><select {...p('campaign')} value={campaign} onChange={e => setCampaign(e.target.value)}><option value="">Any that suit me</option>{campaigns.map(c => <option key={c.id} value={c.id}>{c.venue}</option>)}</select></Field>}
+          {kind === 'brand' && picked.length > 0 && <div className="wide" role="group" aria-label="Creators you picked"><p className="k">Creators you picked</p><div className="ticks">{picked.map(c => <button type="button" key={c.id} aria-label={`Remove ${c.name}`} onClick={() => onDrop(c.id)}>{c.name} ×</button>)}</div></div>}
           {input('name', 'Your name', { auto: 'name' })}
           {input('email', 'Email', { type: 'email', auto: 'email', max: 200 })}
           {kind === 'brand' ? <>
