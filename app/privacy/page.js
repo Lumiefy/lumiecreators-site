@@ -3,7 +3,7 @@ export const metadata = { title: 'Privacy policy' };
 
 // A plain-language starting point. Have a lawyer check it before the site goes live.
 export default function Privacy() {
-  const who = site.legalName ? `${site.legalName}${site.abn ? ` (ABN ${site.abn})` : ''}, trading as LumieCreators` : 'LumieCreators, by Lumiefy';
+  const who = site.legalName ? `${site.legalName}${site.abn ? ` (ABN ${site.abn})` : ''}, the partnership that runs LumieCreators` : 'LumieCreators, by Lumiefy';
   const mail = <a href={'mailto:' + site.email}>{site.email}</a>;
   return (
     <main className="inv"><article className="wrap prose">
