@@ -20,7 +20,7 @@ export const viewport = { themeColor: '#fffff6' };
 export default function Layout({ children }) {
   return (
     <html lang="en-AU"><body>
-      <header className={'inv' + (site.login ? ' has-log' : '')}><div className="wrap"><Link className="logo" href="/">LUMIECREATORS</Link><nav aria-label="Main"><Link href="/">Home</Link><a className="lumie" href={aiReady() ? '/lumie' : '/#lumie'}>Ask Lumie</a><Link href="/gallery">Gallery</Link><Link href="/creators">For brands</Link><Link href="/campaigns">For creators</Link></nav>{site.login && <LogButton />}</div></header>
+      <header className={'inv' + (site.login ? ' has-log' : '')}><div className="wrap"><Link className="logo" href="/">LUMIECREATORS</Link><nav aria-label="Main"><Link href="/">Home</Link><a className="lumie" href={aiReady() ? '/lumie' : '/#lumie'}><img src="/lumie-glow-face.webp" width="120" height="140" alt="" />Ask Lumie</a><Link href="/gallery">Gallery</Link><Link href="/creators">For brands</Link><Link href="/campaigns">For creators</Link></nav>{site.login && <LogButton />}</div></header>
       {children}
       <LumieBuddy on={aiReady()} href={aiReady() ? '/lumie' : '/#lumie'} />
       <footer><div className="wrap"><p>LumieCreators by Lumiefy, Melbourne</p><nav aria-label="Footer"><a href={'mailto:' + site.email}>{site.email}</a><a href={site.instagram}>Instagram</a><Link href="/privacy">Privacy</Link></nav></div></footer>
