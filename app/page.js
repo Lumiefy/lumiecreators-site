@@ -2,7 +2,7 @@ import Forms from '../components/Forms.js';
 import Reels from '../components/Reels.js';
 import { reels } from '../lib/reels.js';
 import { site } from '../lib/site.js';
-import { venues } from '../lib/venues.js';
+import { clients } from '../lib/clients.js';
 
 const WAVES = [[8,10,26,.5],[52,40,20,.8],[98,0,12,.42],[662,20,14,.38],[708,50,24,.8],[752,0,30,.5]];
 const TICK = ['Reels','Venue launches','Tastings','Shop visits','Weekends away','Events'];
@@ -44,7 +44,8 @@ export default function Home() {
         <div className="stat"><p className="k">In 2026 Lumiefy teamed up with</p><b>2,600</b><h3>CREATORS</h3></div>
         <div className="stat"><p className="k">And worked with</p><b>60+</b><h3>BRANDS</h3></div>
       </div>
-        {venues.length > 0 && <div className="wrap venues"><h2>Venues we work with</h2><ul>{venues.map(v => <li key={v}>{v}</li>)}</ul></div>}
+        <div className="wrap clients"><h2>Brands we’ve worked with</h2><p className="lead">Some of the restaurants, cafes and brands on Lumiefy’s client list.</p>
+          <ul>{clients.map(c => <li key={c.name}>{c.logo ? <img src={`/clients/${c.logo}.webp`} alt={c.name} width="256" height="256" loading="lazy" /> : <span>{c.name}</span>}</li>)}</ul></div>
       </section>
 
       <section className="sec inv"><div className="wrap two">

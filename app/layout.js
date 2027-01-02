@@ -9,6 +9,7 @@ const description = 'LumieCreators connects Melbourne’s food and lifestyle cre
 export const metadata = {
   metadataBase: new URL(site.url), title: { default: title, template: '%s | LumieCreators' }, description,
   openGraph: { title, description, url: site.url, siteName: site.name, locale: 'en_AU', type: 'website' },
+  twitter: { card: 'summary_large_image' },
   robots: site.live ? { index: true, follow: true } : { index: false, follow: false }
 };
 export const viewport = { themeColor: '#fffff6' };
