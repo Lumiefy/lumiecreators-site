@@ -17,8 +17,8 @@ export default function Campaigns() {
         {open.map(c => <article className="camp" key={c.id}>
           <div className="who">{c.logo && <img src={`/clients/${c.logo}.webp`} alt="" width="256" height="256" />}<div><h3>{c.venue}</h3><p className="k">{c.area}</p></div></div>
           <div><p className="lead">{c.about}</p>
-            <dl><dt>You get</dt><dd>{c.get}</dd><dt>You make</dt><dd><ul>{c.make.map(m => <li key={m}>{m}</li>)}</ul></dd><dt>When</dt><dd>{c.when}</dd>{c.closes && <><dt>Apply by</dt><dd>{niceDate(c.closes)}</dd></>}</dl>
-            <a className="btn go" href={'#apply-' + c.id}>Apply for this campaign</a><p className="note">Your posts need to say the visit was hosted.</p></div>
+            <dl><dt>You get</dt><dd><ul>{c.get.map(m => <li key={m}>{m}</li>)}</ul></dd><dt>You make</dt><dd><ul>{c.make.map(m => <li key={m}>{m}</li>)}</ul></dd><dt>When</dt><dd>{c.when}</dd>{c.closes && <><dt>Apply by</dt><dd>{niceDate(c.closes)}</dd></>}</dl>
+            <a className="btn go" href={'#apply-' + c.id}>Apply for this campaign</a><p className="note">Your posts need to say the meal was gifted or hosted.</p></div>
         </article>)}
       </div></section>
       <section className="sec" id="join"><div className="wrap join"><div><h2>Apply</h2><p className="lead">A real person on the Lumie team reads every one.</p></div><div><Forms only="creator" campaigns={open.map(c => ({ id: c.id, venue: c.venue }))} /></div></div></section>
