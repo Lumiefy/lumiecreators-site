@@ -11,7 +11,7 @@ function Video({ v }) {
   useEffect(() => {
     const hear = e => {
       if (e.origin !== 'https://www.instagram.com' || e.source !== frame.current?.contentWindow) return;
-      try { const d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; const h = Math.ceil(d.details?.height ?? 0); if (d.type === 'MEASURE' && h > frame.current.clientWidth * 1.3) setTall(h); } catch {}
+      try { const d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; const h = Math.ceil(d.details?.height ?? 0); if (d.type === 'MEASURE' && h > frame.current.clientWidth) setTall(h); } catch {}
     };
     addEventListener('message', hear); return () => removeEventListener('message', hear);
   }, []);
